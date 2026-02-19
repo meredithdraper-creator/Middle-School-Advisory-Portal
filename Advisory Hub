@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woodward Academy | MS Advisory Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wa-red: #BF1F2F;
+    --wa-red-dark: #8C1521;
+    --wa-red-light: #f8e8ea;
+    --wa-gold: #C8962A;
+    --wa-gold-light: #fdf4e1;
+    --wa-navy: #1B2A4A;
+    --wa-navy-mid: #2E4070;
+    --wa-navy-light: #e8ecf4;
+    --wa-black: #0F0F0F;
+    --wa-gray-800: #2a2a2a;
+    --wa-gray-600: #555;
+    --wa-gray-400: #888;
+    --wa-gray-200: #e8e8e4;
+    --wa-gray-100: #f5f4f0;
+    --wa-white: #FEFEFE;
+    --g7: #1d6fa4;
+    --g7-dark: #0f3d5c;
+    --g7-light: #e4f0f9;
+    --g8: #2d7a5c;
+    --g8-dark: #1a4a38;
+    --g8-light: #e4f2ec;
+    --habit-color: #6B3FA0;
+    --habit-light: #f0eaf8;
+    --conn-color: #C8962A;
+    --conn-light: #fdf4e1;
+    --teacher-color: #1B6B5C;
+    --teacher-light: #e4f2ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--wa-gray-100);
+    color: var(--wa-black);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--wa-navy);
+    color: var(--wa-white);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 76px;
+    position: sticky; top: 0; z-index: 200;
+    border-bottom: 4px solid var(--wa-red);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+  }
+
+  .logo-area { display: flex; align-items: center; gap: 18px; }
+  .wa-crest {
+    width: 50px; height: 50px; flex-shrink: 0;
+    position: relative;
+  }
+  .wa-crest svg { width: 100%; height: 100%; }
+
+  .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 0.04em;
+    color: var(--wa-white);
+  }
+  .logo-text span {
+    font-size: 10px; color: rgba(255,255,255,0.55);
+    letter-spacing: 0.14em; text-transform: uppercase; margin-top: 2px;
+  }
+
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .header-badge {
+    font-size: 11px; font-weight: 600; color: var(--wa-gold);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .header-meta { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }
+
+  /* ── NAV ── */
+  .top-nav {
+    background: var(--wa-white);
+    border-bottom: 1px solid var(--wa-gray-200);
+    padding: 0 48px;
+    display: flex; align-items: stretch; gap: 0;
+    position: sticky; top: 76px; z-index: 199;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+
+  .nav-group {
+    display: flex; align-items: center;
+    padding: 0 28px 0 0; margin-right: 8px;
+    border-right: 1px solid var(--wa-gray-200);
+  }
+  .nav-group:last-child { border-right: none; padding-left: 16px; }
+  .nav-label {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--wa-gray-400); font-weight: 700; margin-right: 12px;
+    white-space: nowrap;
+  }
+  .nav-tab {
+    padding: 20px 18px; font-size: 13px; font-weight: 600;
+    letter-spacing: 0.03em; cursor: pointer;
+    border-bottom: 3px solid transparent;
+    color: var(--wa-gray-400); transition: all 0.18s;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'Source Sans 3', sans-serif;
+    white-space: nowrap; text-transform: uppercase;
+  }
+  .nav-tab:hover { color: var(--wa-navy); }
+  .nav-tab.g7.active { color: var(--g7); border-bottom-color: var(--g7); }
+  .nav-tab.g8.active { color: var(--g8); border-bottom-color: var(--g8); }
+  .nav-tab.sem.active { color: var(--wa-red); border-bottom-color: var(--wa-red); }
+
+  /* ── MAIN ── */
+  main { max-width: 1380px; margin: 0 auto; padding: 40px 48px; }
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    border-radius: 20px; padding: 40px 52px; margin-bottom: 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    position: relative; overflow: hidden; color: white;
+  }
+  .intro-strip.g7 { background: linear-gradient(135deg, var(--g7-dark) 0%, var(--g7) 70%, #3a9dd4 100%); }
+  .intro-strip.g8 { background: linear-gradient(135deg, var(--g8-dark) 0%, var(--g8) 70%, #47a882 100%); }
+  .intro-strip::before {
+    content: '';
+    position: absolute; top: -60px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .intro-strip::after {
+    content: '';
+    position: absolute; bottom: -40px; right: 160px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+
+  .intro-content { position: relative; z-index: 1; }
+  .intro-strip .grade-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.65; margin-bottom: 8px; font-weight: 700;
+  }
+  .intro-strip h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; line-height: 1.2;
+  }
+  .intro-strip h1 em { font-style: italic; opacity: 0.85; }
+  .intro-strip p {
+    margin-top: 10px; font-size: 14px; opacity: 0.75;
+    max-width: 560px; line-height: 1.7;
+  }
+  .intro-stats {
+    display: flex; gap: 32px; flex-shrink: 0;
+    position: relative; z-index: 1;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; color: rgba(255,255,255,0.9); line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px; opacity: 0.55;
+    text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* ── TEACHER BUY-IN BANNER ── */
+  .teacher-banner {
+    background: linear-gradient(135deg, var(--wa-navy) 0%, var(--wa-navy-mid) 100%);
+    border-radius: 14px; padding: 22px 32px;
+    margin-bottom: 28px; color: white;
+    display: flex; gap: 20px; align-items: center;
+    border-left: 5px solid var(--wa-gold);
+  }
+  .tb-icon { font-size: 32px; flex-shrink: 0; }
+  .tb-content { flex: 1; }
+  .tb-label {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--wa-gold); margin-bottom: 4px;
+  }
+  .tb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 600; margin-bottom: 4px;
+  }
+  .tb-desc { font-size: 12.5px; opacity: 0.7; line-height: 1.55; }
+  .tb-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .tb-pill {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.07em; padding: 4px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+    padding: 14px 22px; background: white; border-radius: 12px;
+    border: 1px solid var(--wa-gray-200);
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 11.5px; color: var(--wa-gray-600); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── CYCLE GRID ── */
+  .cycle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px; }
+
+  /* ── CYCLE CARD ── */
+  .cycle-card {
+    background: var(--wa-white); border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--wa-gray-200);
+    transition: transform 0.22s, box-shadow 0.22s;
+    cursor: pointer;
+  }
+  .cycle-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(27,42,74,0.12);
+    border-color: transparent;
+  }
+
+  .cycle-header {
+    padding: 26px 28px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .cycle-num {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 20px;
+    color: white; flex-shrink: 0;
+  }
+  [data-grade="7"] .cycle-num { background: linear-gradient(135deg, var(--g7-dark), var(--g7)); }
+  [data-grade="8"] .cycle-num { background: linear-gradient(135deg, var(--g8-dark), var(--g8)); }
+
+  .cycle-meta { flex: 1; min-width: 0; }
+  .cycle-domain {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 600; line-height: 1.2;
+    color: var(--wa-navy);
+  }
+  .cycle-sub { font-size: 12px; color: var(--wa-gray-400); margin-top: 4px; line-height: 1.4; }
+
+  .cycle-footer {
+    padding: 0 28px 22px;
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 9.5px; padding: 3px 9px; border-radius: 20px;
+    font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .tag-mp { background: var(--wa-navy-light); color: var(--wa-navy); }
+  .tag-conn { background: var(--conn-light); color: #8A6500; }
+  .tag-habit { background: var(--habit-light); color: var(--habit-color); }
+
+  .cycle-cta {
+    padding: 14px 28px;
+    background: var(--wa-gray-100);
+    border-top: 1px solid var(--wa-gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--wa-gray-400); font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .cycle-cta .cta-arrow {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--wa-red); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .cycle-card:hover .cta-arrow { transform: scale(1.15); background: var(--wa-red-dark); }
+
+  /* ══════════════════════════════════════════════
+     MODAL
+  ══════════════════════════════════════════════ */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(10,16,30,0.72);
+    z-index: 1000;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 24px 20px;
+    overflow-y: auto;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--wa-white);
+    border-radius: 24px;
+    width: 100%; max-width: 900px;
+    box-shadow: 0 32px 96px rgba(10,16,30,0.4);
+    transform: translateY(20px) scale(0.98);
+    transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    overflow: hidden;
+    margin: auto;
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-header {
+    padding: 0;
+    position: relative;
+  }
+  .modal-hero {
+    padding: 36px 40px 28px;
+    position: relative; overflow: hidden;
+    color: white;
+  }
+  .modal-hero.g7 { background: linear-gradient(135deg, var(--g7-dark) 0%, var(--g7) 100%); }
+  .modal-hero.g8 { background: linear-gradient(135deg, var(--g8-dark) 0%, var(--g8) 100%); }
+  .modal-hero::after {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .modal-close {
+    position: absolute; top: 18px; right: 18px;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); border: none;
+    color: white; font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.18s; z-index: 10;
+    font-family: monospace;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.25); }
+
+  .modal-cycle-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; opacity: 0.65; margin-bottom: 6px;
+  }
+  .modal-domain {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; line-height: 1.2;
+  }
+  .modal-sub { font-size: 13.5px; opacity: 0.7; margin-top: 6px; }
+
+  .modal-tags {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px;
+  }
+  .modal-tag {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 4px 10px; border-radius: 20px;
+    background: rgba(255,255,255,0.18); color: rgba(255,255,255,0.9);
+  }
+
+  /* MODAL BODY */
+  .modal-body { padding: 0; }
+
+  /* GRADE NOTE */
+  .modal-grade-note {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 16px 40px; font-size: 13px; line-height: 1.6;
+  }
+  .modal-grade-note.g7 { background: var(--g7-light); color: var(--g7-dark); border-bottom: 1px solid rgba(29,111,164,0.15); }
+  .modal-grade-note.g8 { background: var(--g8-light); color: var(--g8-dark); border-bottom: 1px solid rgba(45,122,92,0.15); }
+  .modal-gn-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; white-space: nowrap; padding-top: 2px; flex-shrink: 0;
+  }
+  .g7 .modal-gn-label { color: var(--g7); }
+  .g8 .modal-gn-label { color: var(--g8); }
+
+  /* HABIT ALIGNMENT STRIP */
+  .habit-strip {
+    background: var(--habit-light);
+    padding: 14px 40px; border-bottom: 1px solid rgba(107,63,160,0.12);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .habit-strip-icon { font-size: 18px; flex-shrink: 0; }
+  .habit-strip-content { flex: 1; }
+  .habit-strip-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--habit-color); margin-bottom: 4px;
+  }
+  .habit-list {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .habit-pill {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; padding: 3px 9px; border-radius: 20px;
+    background: white; color: var(--habit-color);
+    border: 1px solid rgba(107,63,160,0.25);
+  }
+
+  /* TEACHER BENEFIT STRIP */
+  .teacher-strip {
+    background: var(--teacher-light);
+    padding: 14px 40px; border-bottom: 1px solid rgba(27,107,92,0.15);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .teacher-strip-icon { font-size: 18px; flex-shrink: 0; }
+  .teacher-strip-content { flex: 1; }
+  .teacher-strip-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--teacher-color); margin-bottom: 4px;
+  }
+  .teacher-strip-text {
+    font-size: 12.5px; color: #0f3d32; line-height: 1.55;
+  }
+
+  /* ACTIVITY TABS */
+  .activity-tabs {
+    display: flex; border-bottom: 1px solid var(--wa-gray-200);
+    padding: 0 40px; background: var(--wa-white);
+    gap: 0;
+  }
+  .activity-tab {
+    padding: 14px 20px; font-size: 12.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    cursor: pointer; color: var(--wa-gray-400);
+    border-bottom: 3px solid transparent;
+    background: none; border-top: none; border-left: none; border-right: none;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.18s; white-space: nowrap;
+  }
+  .activity-tab.active { color: var(--wa-red); border-bottom-color: var(--wa-red); }
+  .activity-tab:hover:not(.active) { color: var(--wa-navy); }
+
+  /* ACTIVITY CONTENT */
+  .activity-content { display: none; padding: 28px 40px 36px; }
+  .activity-content.active { display: block; animation: fadeSlide 0.22s ease; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .act-title-row {
+    display: flex; gap: 14px; align-items: flex-start; margin-bottom: 8px;
+  }
+  .act-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2.5px solid var(--wa-red); color: var(--wa-red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; flex-shrink: 0; margin-top: 2px;
+  }
+  .act-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--wa-navy); line-height: 1.2;
+    flex: 1;
+  }
+  .act-time {
+    font-size: 11px; font-weight: 700; color: var(--wa-gray-400);
+    background: var(--wa-gray-100); padding: 4px 10px; border-radius: 8px;
+    white-space: nowrap; margin-top: 2px; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .act-hook {
+    font-size: 14px; color: var(--wa-gray-600); font-style: italic;
+    margin-left: 44px; margin-bottom: 18px; line-height: 1.5;
+  }
+
+  /* MATERIALS */
+  .section-label {
+    font-size: 9.5px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--wa-red); margin-bottom: 8px;
+    margin-top: 18px;
+  }
+  .materials-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .mat-chip {
+    font-size: 11px; padding: 4px 10px; border-radius: 8px;
+    background: var(--wa-gray-100); color: var(--wa-gray-600); font-weight: 500;
+    border: 1px solid var(--wa-gray-200);
+  }
+
+  /* CONNECTION CALLOUT */
+  .conn-callout {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--conn-light); border-left: 4px solid var(--wa-gold);
+    padding: 12px 16px; border-radius: 0 10px 10px 0;
+    margin-top: 18px; margin-bottom: 6px;
+    font-size: 13px; color: #5a3d00; line-height: 1.55;
+  }
+  .conn-callout-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #8A6500; margin-bottom: 3px;
+  }
+
+  /* STEPS */
+  .steps-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+  .steps-list li {
+    font-size: 13.5px; color: var(--wa-gray-800);
+    display: flex; gap: 12px; line-height: 1.6;
+    padding: 10px 14px; border-radius: 10px;
+    background: var(--wa-gray-100);
+    border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  .steps-list li:hover { border-color: var(--wa-gray-200); }
+  .step-time {
+    font-size: 10px; font-weight: 800; color: var(--wa-red);
+    white-space: nowrap; min-width: 42px; flex-shrink: 0;
+    padding-top: 3px; font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .conn-step { color: var(--g7-dark); font-weight: 600; }
+
+  /* DEBRIEF */
+  .debrief-box {
+    background: var(--wa-red-light); border-left: 4px solid var(--wa-red);
+    padding: 14px 18px; border-radius: 0 10px 10px 0;
+    font-size: 13px; color: var(--wa-gray-800); line-height: 1.6;
+    margin-top: 18px;
+  }
+  .debrief-box-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--wa-red); margin-bottom: 4px;
+  }
+
+  /* TIP */
+  .tip-box {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--wa-gold-light); border-left: 4px solid var(--wa-gold);
+    padding: 12px 16px; border-radius: 0 10px 10px 0; margin-top: 14px;
+    font-size: 12.5px; color: #4a3000; line-height: 1.55;
+  }
+  .tip-box-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; color: #8A6500; margin-bottom: 3px;
+  }
+
+  /* PEER TEACHER CONNECTION BOX */
+  .ptc-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;
+  }
+  .ptc-card {
+    padding: 14px 16px; border-radius: 12px; font-size: 12.5px; line-height: 1.55;
+  }
+  .ptc-peer { background: var(--g7-light); color: var(--g7-dark); border: 1px solid rgba(29,111,164,0.2); }
+  .ptc-teacher { background: var(--teacher-light); color: #0f3d32; border: 1px solid rgba(27,107,92,0.2); }
+  .ptc-label {
+    font-size: 9px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 4px;
+  }
+  .ptc-peer .ptc-label { color: var(--g7); }
+  .ptc-teacher .ptc-label { color: var(--teacher-color); }
+
+  /* MODAL FOOTER */
+  .modal-footer {
+    padding: 20px 40px;
+    background: var(--wa-gray-100);
+    border-top: 1px solid var(--wa-gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-note { font-size: 11.5px; color: var(--wa-gray-400); }
+  .footer-btns { display: flex; gap: 10px; }
+  .btn-outline {
+    padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    border: 2px solid var(--wa-navy-light); color: var(--wa-navy);
+    background: white; cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+    transition: all 0.18s;
+  }
+  .btn-outline:hover { background: var(--wa-navy-light); }
+  .btn-primary {
+    padding: 8px 18px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    background: var(--wa-red); color: white; border: none;
+    cursor: pointer; font-family: 'Source Sans 3', sans-serif;
+    transition: background 0.18s;
+  }
+  .btn-primary:hover { background: var(--wa-red-dark); }
+
+  /* SCROLLBAR */
+  .modal-overlay::-webkit-scrollbar { width: 6px; }
+  .modal-overlay::-webkit-scrollbar-track { background: transparent; }
+  .modal-overlay::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 3px; }
+
+  @media (max-width: 860px) {
+    main { padding: 24px 20px; }
+    .cycle-grid { grid-template-columns: 1fr; }
+    .intro-stats { display: none; }
+    .top-nav { padding: 0 20px; flex-wrap: wrap; }
+    header { padding: 0 20px; }
+    .modal { margin: 12px; border-radius: 18px; }
+    .modal-hero, .modal-grade-note, .habit-strip, .teacher-strip,
+    .activity-tabs, .activity-content, .modal-footer { padding-left: 24px; padding-right: 24px; }
+    .ptc-box { grid-template-columns: 1fr; }
+    .act-hook { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-area">
+    <div class="wa-crest">
+      <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="50" height="50" rx="6" fill="#BF1F2F"/>
+        <text x="25" y="34" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="700" fill="white">WA</text>
+        <line x1="8" y1="39" x2="42" y2="39" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <strong>Woodward Academy</strong>
+      <span>Middle School Advisory Program</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge">Advisory Teacher Dashboard</div>
+    <div class="header-meta">Grades 7–8 · 2024–2025 Academic Year</div>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="nav-group">
+    <span class="nav-label">Grade</span>
+    <button class="nav-tab g7 active" onclick="switchView('g7',event)">7th Grade</button>
+    <button class="nav-tab g8" onclick="switchView('g8',event)">8th Grade</button>
+  </div>
+  <div class="nav-group">
+    <span class="nav-label">Semester</span>
+    <button class="nav-tab sem active" id="sem-s1" onclick="switchSem('s1',event)">Semester 1</button>
+    <button class="nav-tab sem" id="sem-s2" onclick="switchSem('s2',event)">Semester 2</button>
+  </div>
+</nav>
+
+<main>
+  <div class="view-panel active" id="panel-g7-s1">
+    <div class="intro-strip g7" id="intro-g7-s1"></div>
+    <div class="teacher-banner">
+      <div class="tb-icon">🎓</div>
+      <div class="tb-content">
+        <div class="tb-label">Teacher Value Statement</div>
+        <div class="tb-title">Why advisory activities transform your classroom</div>
+        <div class="tb-desc">Students who understand their own learning profiles become more metacognitive, more resilient to feedback, and more collaborative in group settings — reducing classroom management friction and increasing academic engagement. Each activity here directly supports executive function skills that show up in every class you teach.</div>
+        <div class="tb-pills">
+          <span class="tb-pill">↑ Classroom Engagement</span>
+          <span class="tb-pill">↑ Self-Advocacy</span>
+          <span class="tb-pill">↑ Growth Mindset</span>
+          <span class="tb-pill">↓ Help-Avoidance</span>
+          <span class="tb-pill">7 Habits Aligned</span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--habit-color)"></div>7 Habits of Mind aligned</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-gold)"></div>Peer & teacher connectivity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-red)"></div>Executive function focus</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g7)"></div>Grade 7 framing note</div>
+    </div>
+    <div class="cycle-grid" id="grid-g7-s1"></div>
+  </div>
+
+  <div class="view-panel" id="panel-g7-s2">
+    <div class="intro-strip g7" id="intro-g7-s2"></div>
+    <div class="teacher-banner">
+      <div class="tb-icon">🎓</div>
+      <div class="tb-content">
+        <div class="tb-label">Teacher Value Statement</div>
+        <div class="tb-title">Semester 2: Academic skills meet relational depth</div>
+        <div class="tb-desc">By semester 2, students can apply what they've learned about their brains to real academic challenges. The skills practiced here — peer accountability, flexible thinking, help-seeking — directly reduce learned helplessness and make students better partners in every classroom.</div>
+        <div class="tb-pills">
+          <span class="tb-pill">↑ Collaborative Skills</span>
+          <span class="tb-pill">↑ Academic Resilience</span>
+          <span class="tb-pill">↑ Self-Regulation</span>
+          <span class="tb-pill">↓ Avoidance Behaviors</span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--habit-color)"></div>7 Habits of Mind aligned</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-gold)"></div>Peer & teacher connectivity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-red)"></div>Executive function focus</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g7)"></div>Grade 7 framing note</div>
+    </div>
+    <div class="cycle-grid" id="grid-g7-s2"></div>
+  </div>
+
+  <div class="view-panel" id="panel-g8-s1">
+    <div class="intro-strip g8" id="intro-g8-s1"></div>
+    <div class="teacher-banner">
+      <div class="tb-icon">🎓</div>
+      <div class="tb-content">
+        <div class="tb-label">Teacher Value Statement</div>
+        <div class="tb-title">8th Grade: Self-advocacy becomes a classroom asset</div>
+        <div class="tb-desc">8th graders who complete this semester's activities arrive to your classroom ready to advocate for their learning needs clearly and professionally. They've practiced asking for help, giving and receiving feedback, and planning independently — skills that make them better students in every subject area.</div>
+        <div class="tb-pills">
+          <span class="tb-pill">↑ Self-Advocacy</span>
+          <span class="tb-pill">↑ Planning Independence</span>
+          <span class="tb-pill">↑ Feedback Literacy</span>
+          <span class="tb-pill">HS Readiness</span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--habit-color)"></div>7 Habits of Mind aligned</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-gold)"></div>Peer & teacher connectivity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-red)"></div>Executive function focus</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g8)"></div>Grade 8 framing note</div>
+    </div>
+    <div class="cycle-grid" id="grid-g8-s1"></div>
+  </div>
+
+  <div class="view-panel" id="panel-g8-s2">
+    <div class="intro-strip g8" id="intro-g8-s2"></div>
+    <div class="teacher-banner">
+      <div class="tb-icon">🎓</div>
+      <div class="tb-content">
+        <div class="tb-label">Teacher Value Statement</div>
+        <div class="tb-title">Final semester: Students become self-directed learners</div>
+        <div class="tb-desc">The capstone semester synthesizes two years of self-knowledge. Students leave equipped with a Brain User's Manual and High School Transition Brief — documents they can share with their 9th grade teachers. This is the direct handoff of self-advocacy into the next learning environment.</div>
+        <div class="tb-pills">
+          <span class="tb-pill">↑ Academic Ownership</span>
+          <span class="tb-pill">↑ Leadership Skills</span>
+          <span class="tb-pill">Legacy Building</span>
+          <span class="tb-pill">HS Transition Ready</span>
+        </div>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--habit-color)"></div>7 Habits of Mind aligned</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-gold)"></div>Peer & teacher connectivity</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--wa-red)"></div>Executive function focus</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--g8)"></div>Grade 8 framing note</div>
+    </div>
+    <div class="cycle-grid" id="grid-g8-s2"></div>
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal-content">
+    <div class="modal-header">
+      <div class="modal-hero g7" id="modal-hero">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="modal-cycle-num" id="modal-cycle-num"></div>
+        <div class="modal-domain" id="modal-domain"></div>
+        <div class="modal-sub" id="modal-sub"></div>
+        <div class="modal-tags" id="modal-tags"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grade-note g7" id="modal-grade-note"></div>
+      <div class="habit-strip" id="modal-habit-strip"></div>
+      <div class="teacher-strip" id="modal-teacher-strip"></div>
+      <div class="activity-tabs" id="modal-activity-tabs"></div>
+      <div id="modal-activity-contents"></div>
+    </div>
+    <div class="modal-footer">
+      <div class="footer-note">📋 25 minutes per activity · MindPrint aligned</div>
+      <div class="footer-btns">
+        <button class="btn-outline" onclick="window.print()">Print View</button>
+        <button class="btn-primary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   7 HABITS OF MIND mapping per domain
+=================================================================== */
+const HABITS_MAP = {
+  "Understanding My Brain": ["Thinking About Thinking (Metacognition)","Thinking Flexibly","Applying Past Knowledge to New Situations"],
+  "Working Memory":         ["Managing Impulsivity","Persisting","Thinking About Thinking (Metacognition)"],
+  "Organization & Planning":["Creating, Imagining, Innovating","Managing Impulsivity","Striving for Accuracy"],
+  "Focus & Attention":      ["Persisting","Managing Impulsivity","Remaining Open to Continuous Learning"],
+  "Flexible Thinking":      ["Thinking Flexibly","Taking Responsible Risks","Thinking Interdependently"],
+  "Relationships & Belonging":["Thinking Interdependently","Listening with Understanding & Empathy","Communicating with Clarity & Precision"],
+  "Goal Setting & Growth":  ["Remaining Open to Continuous Learning","Striving for Accuracy","Applying Past Knowledge to New Situations"]
+};
+
+const TEACHER_BENEFIT_MAP = {
+  "Understanding My Brain": "Students who understand their cognitive profile ask better questions, take ownership of their learning challenges, and reduce blame-externalization. You'll see fewer 'this class is boring' complaints and more genuine engagement with difficulty.",
+  "Working Memory": "Working memory limits are behind most classroom management struggles — missed directions, off-task behavior, incomplete tasks. Students with explicit working memory strategies complete more work independently and require fewer teacher re-explanations.",
+  "Organization & Planning": "Organized students miss fewer deadlines, require fewer grade-rescue conversations, and participate more confidently in class discussions because they're not mentally managing chaos. These skills have direct impact on your gradebook.",
+  "Focus & Attention": "Students who understand their attention patterns can self-regulate during class, reducing disruption. Shared focus norms established in advisory transfer to classroom culture — students who make commitments together about focus honor them.",
+  "Flexible Thinking": "Students who can reframe mistakes engage more authentically with challenging content. They're more likely to attempt hard problems, less likely to disengage after a setback. Flexible thinkers are better collaborative partners in group work.",
+  "Relationships & Belonging": "Belonging is the prerequisite for learning. Students who feel genuinely connected to their school community participate more, take more intellectual risks, and persist through difficulty. Communication skills built here show up in every classroom conversation.",
+  "Goal Setting & Growth": "Students who set data-based goals and review them with peers develop academic self-efficacy — the belief that their effort matters. This is the single strongest predictor of academic achievement. These students become your most rewarding students to teach."
+};
+
+/* ===================================================================
+   INTROS
+=================================================================== */
+const INTROS = {
+  g7s1:{gradeLabel:"7th Grade · Semester 1",title:"Discovery — <em>Learning How My Brain Works</em>",desc:"Students encounter MindPrint for the first time, build foundational habits in a community of peers, and develop the language to talk about how they think, learn, and belong. Exploration and psychological safety are the twin engines."},
+  g7s2:{gradeLabel:"7th Grade · Semester 2",title:"Discovery — <em>Putting My Brain to Work</em>",desc:"Students apply what they discovered about their brain to real academic challenges. Connection skills deepen as students use each other as thinking partners, accountability buddies, and sources of genuine encouragement."},
+  g8s1:{gradeLabel:"8th Grade · Semester 1",title:"Mastery — <em>Sharpening My Systems</em>",desc:"Students return to the 7 domains with greater depth and independence. Self-advocacy, collaborative leadership, and the ability to give and receive honest feedback become the relational through-line."},
+  g8s2:{gradeLabel:"8th Grade · Semester 2",title:"Mastery — <em>Owning My Future</em>",desc:"Students synthesize two years of self-knowledge and prepare to leave. The activities are designed to feel significant — worthy of the transition ahead — and to leave students feeling genuinely known by their advisory community."}
+};
+
+/* ===================================================================
+   DATA (same as original, condensed)
+=================================================================== */
+const DATA = {
+g7:{
+s1:[
+{num:1,domain:"Understanding My Brain",sub:"First Look at MindPrint · Naming Strengths in Community",mp:"Read profile (guided, together)",out:"Self-awareness + belonging",conn:"Sharing vulnerabilities safely • Seeing yourself in others",gradeNote:"This is the first week. Students are nervous, performing, and watching each other. The activities must do double duty: introduce MindPrint AND build trust fast. No one should leave feeling isolated or 'broken.'",activities:[
+{title:"Brain Gallery Walk",hook:"Every brain is different. Today you prove it.",materials:["MindPrint one-pagers","sticky notes (3 colors)","markers","blank name cards"],conn:"Students discover that the 'smartest' kid in the room has weaknesses, and the student who struggles in math has genuine cognitive gifts. Normalizing variation IS the belonging work.",peer:"Students publicly recognize each other's cognitive strengths — often for the first time. This creates a shared vocabulary for learning differences that carries into every class project and peer tutoring moment.",teacherConn:"Share your own MindPrint-like profile with students. When teachers model vulnerability about their own learning, students trust teachers more and ask for help earlier in the learning process.",steps:[{t:"0–2",s:"Teacher opens: 'Before we look at data, I want to know — raise your hand if you've ever felt dumb in a class you actually tried hard in.' (Teacher raises their own hand first.)"},{t:"2–8",s:"Students receive MindPrint one-pagers face down. On the count of 3, everyone flips and reads in silence. Two minutes. No talking."},{t:"8–13",s:"Give each student 3 sticky notes: GREEN = strength that surprised me, ORANGE = challenge that explained something, BLUE = question I have about my profile. Post on personal card at desk."},{t:"13–19",s:"<span class='conn-step'>Gallery walk:</span> students move freely and read each other's colored notes. No commenting aloud — just reading. Notice patterns."},{t:"19–23",s:"Group debrief: 'Did anyone notice something they thought was just their problem — written on someone else's card?' Normalize widely. Teacher shares one of their own profile truths."},{t:"23–25",s:"Exit: 'One thing I learned about my brain today, and one thing I learned about someone in this room.'"}],debrief:"Ask: 'If you knew this about your classmates from day one every year, how would school feel different?'",tip:"Read the room after the gallery walk. If students look relieved, name it: 'That relief you feel is what this advisory is for.'"},
+{title:"Strength Swap",hook:"Your strength is someone else's lifeline.",materials:["Strength Cards (teacher-printed)","binder/planner"],conn:"Students practice giving specific, genuine compliments — a connection skill many middle schoolers desperately lack. Being 'seen' accurately by a peer is a powerful belonging moment.",peer:"Students paired intentionally with someone they don't know well discover shared strengths and complementary abilities — the foundation of effective peer collaboration in every class.",teacherConn:"Use the Strength Cards students create as a reference when forming class groups. Assign complementary strengths and watch group dynamics improve across subject areas.",steps:[{t:"0–4",s:"Recap: 'Last session we found out our brains are all different. Today we figure out what that means for each other.'"},{t:"4–10",s:"Strength Card: each student writes their top 2 MindPrint strengths, then writes one class where that strength shows up."},{t:"10–17",s:"<span class='conn-step'>Swap protocol:</span> students pair with someone they don't know well. Each person reads their partner's card and writes on the back: 'I can see this in you because I've noticed ___.' Return the card."},{t:"17–22",s:"Pairs share one reaction with the group: 'What did it feel like to have someone name a strength in you?'"},{t:"22–25",s:"Cards go into planners. Teacher: 'These are reference cards — for when school is hard and you've forgotten what you're good at.'"}],debrief:"Ask: 'Why is it hard to receive a compliment? Why does it matter that we practice it?'",tip:"Seed the pairs intentionally — put students who are socially distant from each other together. This is deliberate community-building."}
+]},
+{num:2,domain:"Working Memory",sub:"Discovering Memory Limits · Helping Each Other Carry the Load",mp:"Chunking, note-jotting basics",out:"Memory tools + peer learning",conn:"Asking for help without shame • Collaborative sense-making",gradeNote:"The Memory Bucket Challenge works because it's humbling and funny in equal measure. Make sure the failure is shared — the goal is 'we ALL spill,' not singling anyone out.",activities:[
+{title:"The Memory Bucket Challenge",hook:"Your brain has a real size limit. Let's find it together.",materials:["Timer","whiteboard or projected list","chunking worksheet"],conn:"Shared failure is a powerful bonding agent when handled well. Students who bomb round 2 together laugh together — and learn together. The protocol for 'teaching your fix to a partner' builds both memory and relational trust.",peer:"Students teach each other their chunking strategies in their own words — a form of peer instruction that deepens understanding for both teacher and learner.",teacherConn:"Use this activity's vocabulary in your own classes. When you give multi-step instructions, announce: 'I'm chunking this into 3 parts so your working memory can handle it.' Students will recognize and appreciate the consideration.",steps:[{t:"0–3",s:"Round 1: teacher reads 4 random words aloud. Students write from memory. Everyone succeeds. Celebrate."},{t:"3–7",s:"Round 2: teacher reads 11 words aloud. Students write from memory. Most struggle. Let the frustration breathe."},{t:"7–11",s:"Debrief the spill: 'Your working memory bucket just overflowed. This happens to everyone — including surgeons and professional athletes.'"},{t:"11–17",s:"Teach chunking live: group the 11 words into 3 categories as a class. Re-test. Watch scores jump."},{t:"17–22",s:"<span class='conn-step'>Partner teach:</span> each student explains to their partner how chunking helped them. Partner asks one follow-up question. Switch."},{t:"22–25",s:"Commit: each student names one class where they'll chunk information this week. Partner keeps them accountable."}],debrief:"Ask: 'What happens in your brain when a teacher gives 5 directions at once? What can YOU do about it — and what could you ask a classmate for?'",tip:"If students are competitive about round 2 scores, flip it: 'The student who got the lowest score just learned the most today.'"},
+{title:"Note System Speed Dating",hook:"There's no one right way to take notes — let's find yours.",materials:["3 sample note sheets (Cornell, sketch, bullet)","blank paper","content paragraph"],conn:"Students explain their chosen system to a partner and listen carefully to understand a different approach — foundational curiosity about how another person's mind works.",peer:"The speed-dating protocol ensures every student hears 3 different approaches to note-taking, normalizing variety and giving students language to discuss learning preferences with peers.",teacherConn:"Ask students to show you their preferred note style after this session. Knowing how each student processes information allows you to present material in ways that reach more learners at once.",steps:[{t:"0–4",s:"Show 3 sample notes from 'a 7th grader' — same content, three totally different formats. 'Which would you have written? Which would you never write? Why?'"},{t:"4–12",s:"Teacher reads a short paragraph aloud. Students try their instinctive note style. Then try one other. Then one more. 2 minutes per round."},{t:"12–18",s:"<span class='conn-step'>Speed dating:</span> students rotate to 3 different partners (1.5 min each) and explain: 'I picked this one because my brain ___.' Each partner reacts honestly."},{t:"18–23",s:"'Did anyone change their mind after hearing from a partner? What convinced you?'"},{t:"23–25",s:"Commit: one class, one system, three days. Partner checks in Friday."}],debrief:"Ask: 'How does knowing how your partner thinks change how you might work with them on a project?'",tip:"Keep speed dating moves energetic. Play quiet music during partner rotations to signal transitions."}
+]},
+{num:3,domain:"Organization & Planning",sub:"Building Systems Together · Accountability Partnerships",mp:"Simple planning systems",out:"Materials routine + shared accountability",conn:"Mutual accountability • Asking for support without embarrassment",gradeNote:"Organization is deeply shame-adjacent for many students. The advisory setting can reframe this as a community challenge, not a personal failure.",activities:[
+{title:"Disaster Audit (The Honest Version)",hook:"Everyone's system has a hole. Let's find yours before your grade does.",materials:["System Audit rubric (1-4 scale)","binder/planner/phone","sticky notes"],conn:"Public vulnerability about a disorganized binder is genuinely embarrassing. Creating a space where everyone admits a 'system hole' removes shame and builds trust.",peer:"Students discover their organizational failures are nearly universal — reducing isolation and creating real accountability partnerships instead of individual shame spirals.",teacherConn:"When you know students' organizational failure points, you can structure your own class systems to compensate. Knowing that 70% of your advisory struggles with tracking digital files means building clearer digital workflow in your class.",steps:[{t:"0–3",s:"Teacher opens their own planner and names their worst organizational habit. Authentically. 'Here's where my system falls apart every single week.'"},{t:"3–10",s:"Students pull out everything: planner, binder, folders, phone. Complete the 5-question System Audit (1–4 scale)."},{t:"10–15",s:"Everyone holds up their lowest-scoring section. Show of hands: 'Who bombed the same category?' Laugh together."},{t:"15–20",s:"<span class='conn-step'>Advisory Accountability Pair:</span> students pair up and each commits to one specific fix. Exchange phone numbers or write an 'accountability promise' card."},{t:"20–24",s:"Teacher introduces 3 tools for the top 3 gaps. Quick demo."},{t:"24–25",s:"Partners set a check-in time for Thursday. Write it in the planner right now."}],debrief:"Ask: 'If you knew your partner was struggling with organization, would you judge them? So why do you judge yourself?'",tip:"Don't skip the teacher's vulnerability moment. Students need to see adults acknowledge their own organizational failures."},
+{title:"The Backwards Map Relay",hook:"Big assignments fail in the planning, not the doing.",materials:["Planner sheet","whiteboard","large sticky notes"],conn:"Students work in trios to map each other's projects — having a peer say 'that step sounds way bigger than you think' is more powerful than a teacher saying it.",peer:"The dot-feedback protocol equalizes voices in the group — dominant students can't take over. Every student's plan receives the same quality of peer review.",teacherConn:"The backwards mapping skill taught here directly transfers to how students approach your assignments. After this cycle, name it explicitly in class: 'Use your backwards map from advisory to plan this essay.'",steps:[{t:"0–3",s:"Each student writes their biggest upcoming assignment at the top of a large sticky note. Post on the wall."},{t:"3–8",s:"Teacher models backwards mapping live: 'Due Friday → Draft by Thursday → Research Tuesday–Wednesday → Brainstorm Monday.'"},{t:"8–16",s:"<span class='conn-step'>Trio review:</span> students rotate to review two other students' maps. Add a yellow dot on the underestimated step, green on the most solid. No words — just dots."},{t:"16–21",s:"Students return to their own map and read the dots. 'What do the yellow dots tell you?'"},{t:"21–25",s:"Revise plans. Transfer real dates into planner immediately."}],debrief:"Ask: 'Why is it easier to see problems in someone else's plan than in your own? How could you use that going forward?'",tip:"The dots-only protocol prevents dominant voices from taking over. Equalizes the feedback loop."}
+]},
+{num:4,domain:"Focus & Attention",sub:"Identifying Distractions · Protecting Each Other's Focus",mp:"Basic attention strategies",out:"Distraction awareness + group norms",conn:"Co-creating community norms • Protecting peers' focus as an act of care",gradeNote:"Focus is partly a personal skill and partly a social contract. Advisory is the ideal place to build both simultaneously.",activities:[
+{title:"Distraction Confessional",hook:"Your worst distraction isn't a secret. Everyone's is embarrassing.",materials:["Index cards","whiteboard/chart paper","markers"],conn:"Anonymous sharing about distractions builds trust quickly — students realize their most embarrassing phone habits are nearly universal. Subsequent group norm-setting creates real shared ownership.",peer:"The Advisory Focus Pact students create together is more powerful than any teacher-imposed rule — because they wrote it themselves, for each other.",teacherConn:"Ask students to share the Focus Pact they created with you. Consider adopting the language of 'protecting focus' in your own classroom — students who coined the phrase will respond to it more authentically.",steps:[{t:"0–4",s:"Anonymous index cards: students write their #1 distraction when doing homework. No names. Teacher collects, shuffles, reads aloud. Watch the laughter and recognition."},{t:"4–9",s:"Categorize: Internal (boredom, anxiety, hunger) vs. External (phone, noise, people). Tally the most common."},{t:"9–15",s:"Teach the Focus Environment concept: workspace, time of day, phone distance, transition ritual."},{t:"15–21",s:"<span class='conn-step'>Advisory Focus Pact:</span> as a group, draft 3 agreements about how this advisory will protect each other's focus. Students vote on each. Post the final version."},{t:"21–25",s:"Individual commitment card: 'My one focus environment change this week is ___.' Partners share and check in Friday."}],debrief:"Ask: 'What would it mean to protect your friend's focus the same way you'd protect them from something that hurt them?'",tip:"Keep the confessional phase light. The goal is shared laughter, then shared commitment."},
+{title:"The Stamina Pact",hook:"12 minutes. No phone. Let's see what happens.",materials:["Logic puzzle or reading passage","timer","refocus technique card"],conn:"Doing something hard together — and succeeding — is one of the fastest bonding experiences humans have. The shared debrief creates genuine team cohesion.",peer:"Shared silence during a focus challenge creates a wordless understanding between students that 'we can do hard things together' — one of the most powerful foundations for peer learning.",teacherConn:"Reference the shared Stamina Pact in your class: 'Remember what you built in advisory? We're going to do that here.' Connecting advisory norms to your classroom accelerates classroom culture.",steps:[{t:"0–3",s:"Teach the 5-4-3-2-1 Refocus: name 5 things you see, 4 you hear, 3 you feel, take a breath, return. Practice once together."},{t:"3–15",s:"<span class='conn-step'>Shared Stamina Challenge:</span> everyone works on the same puzzle for 12 minutes. If you want to quit: use the technique. Advisory does this together."},{t:"15–20",s:"Debrief: 'When did you want to stop? What did you do? Did the technique work? How did shared silence feel?'"},{t:"20–24",s:"Groups of 3: name one class where you need stamina most. Each person names one strategy the others could try."},{t:"24–25",s:"Everyone rates their stamina today 1–5. Share with the group. No judgment."}],debrief:"Ask: 'What's it like to struggle alongside people you trust vs. struggling alone?'",tip:"If the room stays focused for 12 minutes, make a big deal of it. That shared accomplishment is real and should be named."}
+]},
+{num:5,domain:"Flexible Thinking",sub:"Learning from Mistakes Together · Reframing as a Community",mp:"Growth mindset + revision thinking",out:"Mistake recovery + peer support",conn:"Normalizing failure publicly • Using peers as recovery anchors",gradeNote:"Mistakes are deeply shame-laden for 7th graders. Every part of this cycle should be wrapped in safety. The teacher's own mistake-sharing is non-negotiable.",activities:[
+{title:"The Brave Mistake Table",hook:"The most important thing you can learn from is something that went wrong.",materials:["Mistake Dissection cards","returned assignments (students bring one)"],conn:"Sharing a real academic mistake in a small group is one of the most vulnerable things a student can do. When received with curiosity and warmth, it builds trust faster than almost any other activity.",peer:"The 'curious questions only' protocol teaches students to respond to peer vulnerability with genuine interest instead of advice or judgment — a skill that transforms every study group and project team.",teacherConn:"When you return graded work, use the Mistake Dissection language: 'What went wrong? Why? What would you do differently?' Students who've done this in advisory will engage more productively with your feedback.",steps:[{t:"0–4",s:"Teacher shares a real mistake they made — academically or professionally — what went wrong, why, and what they did differently. Must be genuine."},{t:"4–10",s:"Students pick one recent graded assignment. Three-column Mistake Dissection: What went wrong / Why (be honest) / What I'd do differently. 5 minutes solo."},{t:"10–17",s:"<span class='conn-step'>Brave Mistake Table:</span> groups of 3. Each person shares their mistake. The group's only job: ask curious questions — no advice unless asked, no judgment."},{t:"17–22",s:"Groups identify the most common mistake type across the three of them."},{t:"22–25",s:"One brave volunteer shares with the whole group. Group responds with one specific, genuine observation."}],debrief:"Ask: 'What made it easier to share your mistake with a small group vs. alone? What does that tell you about what you need from people around you?'",tip:"If students are too vague about mistakes, gently push: 'What's the actual reason? Not the surface one.'"},
+{title:"Another Way In — Together",hook:"When you're stuck, you need a different door — and sometimes a different brain.",materials:["Problem cards (one per trio)"],conn:"Being stuck is less scary when someone is genuinely trying to help you through it — not doing it for you. This teaches both flexible thinking AND the difference between helping and rescuing.",peer:"Students discover that different approaches to the same problem reflect different cognitive strengths — building appreciation for neurodiversity that makes future collaboration more effective.",teacherConn:"When a student is stuck in your class, use this language: 'What's one approach you've tried? What's another door?' Students who've done this activity will know exactly what you mean.",steps:[{t:"0–3",s:"Intro: 'Flexible thinking means: if one approach isn't working, you try another. Today your group is part of your toolkit.'"},{t:"3–10",s:"Trios receive a problem card. Each person attacks it solo for 3 minutes using their first instinct. No sharing yet."},{t:"10–17",s:"<span class='conn-step'>Approach share:</span> each person explains their approach — not their answer. Group identifies how many different approaches exist and which shows most promise."},{t:"17–22",s:"Teach the 'helper vs. rescuer' distinction: a helper says 'have you tried ___?' A rescuer does it for you. Practice with the group."},{t:"22–25",s:"'Name one class where you get stuck. Who in your advisory could you ask for a different approach — not the answer?'"}],debrief:"Ask: 'What's the difference between getting help and giving up? Why does it matter to know that difference?'",tip:"Watch for groups where one student takes over. Interrupt gently: 'What approach is _____ trying? Can we understand that one first?'"}
+]},
+{num:6,domain:"Relationships & Belonging",sub:"Communication Foundations · Trust-Building in Advisory",mp:"Communication style awareness",out:"Safe communication + community trust",conn:"Understanding communication differences • Giving and receiving help skillfully",gradeNote:"This cycle is the relational foundation cycle. By week 6, students know each other a little — but the surface has barely been scratched. These activities go deeper and create the conditions for genuine belonging.",activities:[
+{title:"Communication Style Lab",hook:"You have a communication style. So does everyone else. And they often clash.",materials:["4-question style survey (printed)","role play scenario cards"],conn:"Understanding that quiet directness isn't rudeness, and enthusiastic talkativeness isn't dominance — it's just their style — is one of the most powerful relational reframes for middle schoolers.",peer:"Students name each other's strengths across communication styles — building vocabulary for differences that transforms peer collaboration from friction to complementarity.",teacherConn:"Ask students to share their communication style with you. Knowing that a student's silence during class discussion reflects an 'Analytical' style (not disengagement) allows you to call on them differently and receive more authentic participation.",steps:[{t:"0–5",s:"Quick survey: 4 questions about how students handle group work, disagreement, and asking for help. Students find their 'type' (Direct / Collaborative / Analytical / Expressive)."},{t:"5–10",s:"Brief: each style has strengths. Each has a moment where it creates friction. Ask students to nod if they recognize a flaw in their own style."},{t:"10–17",s:"<span class='conn-step'>Role play:</span> Scenario — 'Ask a teacher to re-explain something.' First try in your natural style. Then try a style that doesn't come naturally. Partner watches and gives one specific observation."},{t:"17–22",s:"Whole group: 'Whose style is most different from yours? What can they do that you struggle with?' Students name each other — kindly, specifically."},{t:"22–25",s:"Reflection card: 'When my style causes friction with _____, the flex I'll try is _____.'" }],debrief:"Ask: 'If you knew your teacher's communication style, how would you approach them differently?'",tip:"Keep the style labels light — they're descriptive, not boxes."},
+{title:"The Help Architecture",hook:"Asking for help is a skill. Most people are bad at it. Let's fix that.",materials:["3-part help ask prompt cards","role play scenario cards"],conn:"Help-seeking is fundamentally a relational act. Students who can ask for help clearly maintain better relationships with teachers, peers, and eventually employers.",peer:"Practicing the 3-part help ask with peers first makes the real teacher conversation possible — students arrive at teacher office hours knowing exactly what to say.",teacherConn:"Teach the 3-part help ask to your entire class ('I tried ___, I got stuck at ___, I think I need help with ___'). When students use it, their questions become more specific and your answers become more targeted — saving both of you time.",steps:[{t:"0–4",s:"Poll: 'Raise your hand if you've ever not asked for help and paid the price.' Then: 'Raise your hand if you've ever asked for help badly.' Discuss: why?"},{t:"4–10",s:"Teach the 3-part help ask: 'I tried _____, I got stuck at _____, I think I need help with _____.' Model a bad ask vs. a good ask."},{t:"10–17",s:"Students write their own 3-part help ask for something real they need this week. Partner reads it: 'Is it specific enough to get actual help?'"},{t:"17–22",s:"<span class='conn-step'>Role play rotation:</span> 3-person groups. One plays teacher/peer, one practices the ask, one observes and gives feedback."},{t:"22–25",s:"Commitment: 'By Friday, I will ask _____ for help with _____ using the 3-part frame.' Partner follows up."}],debrief:"Ask: 'What's the cost of NOT asking for help? Who has actually paid that price this semester?'",tip:"If time allows, have students practice asking you using the 3-part frame. Model receiving it graciously."}
+]},
+{num:7,domain:"Goal Setting & Growth",sub:"First Data Goals · Shared Commitment",mp:"Simple goal-setting with profile data",out:"Academic ownership + mutual accountability",conn:"Making commitments to the community • Being witnessed in your growth",gradeNote:"The goal isn't just to write a SMART goal — it's for students to feel witnessed in their commitment. Being seen by peers when you declare what you want to change is more powerful than any worksheet.",activities:[
+{title:"My Data Portrait",hook:"Feelings lie. Data doesn't. Let's look at what's actually true.",materials:["Grade report/feedback","Data Portrait template","pens"],conn:"Sharing a data portrait — including the hard parts — requires trust. The protocol ensures every student is received, not evaluated. This is a belonging moment disguised as an academic exercise.",peer:"The 'Witnessed Commitment' protocol — where peers offer specific encouraging observations instead of generic 'good luck' — teaches students how to be genuine supports for each other's academic goals.",teacherConn:"When students set data-based goals, they take academic ownership in ways that reduce the adversarial dynamic between student and teacher around grades. Share your goal data with the class to model the behavior you want to see.",steps:[{t:"0–4",s:"Teacher models their own simplified data portrait: 'Here's a class I struggled in last year. Here's what the data showed. Here's what I did differently.'"},{t:"4–12",s:"Students build their Data Portrait: best class, hardest class, biggest gap between effort and grade, one habit they're proud of, one they'd change."},{t:"12–18",s:"Write one SMART goal for the rest of the semester based on the portrait."},{t:"18–23",s:"<span class='conn-step'>Witnessed Commitment:</span> students share their goal with a partner then with the full group. The group's job: listen fully, then offer one specific encouraging observation. Not 'good luck' — something real."},{t:"23–25",s:"Sign goal cards. Advisory keeps copies. Teacher notes who chose what — to follow up genuinely."}],debrief:"Ask: 'How does it feel different to say a goal out loud to people who know you vs. writing it privately?'",tip:"The Witnessed Commitment moment only works if the room is safe. If it doesn't feel safe yet, do this in pairs first."},
+{title:"The Obstacle Course (With Help)",hook:"Most goals fail because we planned for the goal, not for the hard moment.",materials:["If-Then planning sheet","goal cards from previous activity"],conn:"Building a support network around a goal is a relational skill most adults don't have. The 'accountability web' creates real interdependence.",peer:"The Accountability Web makes visible who can support whom and in what ways — creating organic peer mentoring relationships that persist beyond advisory.",teacherConn:"The If-Then planning skill directly transfers to project management in your class. After this activity, explicitly ask students to build an If-Then plan for major assignments: 'What happens when your first draft doesn't work?'",steps:[{t:"0–3",s:"Hook: 'How many of you have set the same resolution more than once? The problem isn't the goal — it's having no backup for when the plan falls apart.'"},{t:"3–10",s:"Students list the 2 most realistic obstacles to their semester goal. The actual boring, predictable ones."},{t:"10–17",s:"Build If-Then plans: 'If _____ happens, then I will _____.' Then go one deeper. And name one person who could help."},{t:"17–22",s:"<span class='conn-step'>Accountability Web:</span> on a large class sheet, each student writes their name and one way they'll need support. Other students put initials next to supports they can offer."},{t:"22–25",s:"Staple If-Then plan to goal card. Review the Accountability Web together. It stays on the advisory wall."}],debrief:"Ask: 'Who in this advisory do you now know something real and specific about? Is that different from 7 weeks ago?'",tip:"The Accountability Web is the semester 1 capstone. Photograph it — it's evidence of community."}
+]}
+],
+s2:[
+{num:1,domain:"Understanding My Brain",sub:"Revisiting Profile with Real Evidence · Growing Together",mp:"Connect data to lived experience",out:"Deeper self-knowledge + peer insight",conn:"Offering genuine observations to peers • Being changed by what you learn about others",gradeNote:"Students return to MindPrint with 5 months of real school experience. The shift is from 'what does this data say about me' to 'what has my life proved or disproved about this data.'",activities:[
+{title:"Brain Myth Busters",hook:"Your beliefs about your brain might be costing you more than your actual brain limits.",materials:["MindPrint profiles","Myth Busters ballot","sticky notes"],conn:"Students discover that the beliefs they hold about their own intelligence are often shared — and often wrong. Peer validation of a belief shift is more powerful than teacher correction.",peer:"When students challenge each other's limiting beliefs — gently, with evidence — they build the kind of intellectual trust that makes peer tutoring and collaborative learning genuinely effective.",teacherConn:"The myths students debunk here (fixed intelligence, 'naturally talented,' etc.) are the same myths that cause students to disengage after a hard test. Reinforce the myth-busting language when you return grades.",steps:[{t:"0–4",s:"Rapid fire ballot: 'True or False — If you're smart, learning is easy / Some people just can't do math / Your brain is fixed by age 13.' Students vote, then discuss."},{t:"4–11",s:"Students pull out MindPrint profiles. Find: one area where data contradicts a belief they've held about themselves."},{t:"11–17",s:"<span class='conn-step'>Myth to Truth trios:</span> each person shares: 'I used to believe _____ about my brain. My data shows _____. Here's one real moment this year that proves the data.' The group responds: 'I recognize that in you because I've seen _____.'"},{t:"17–23",s:"Whole group: which myths were most common? Which have been most costly? What changed?"},{t:"23–25",s:"Exit: 'I used to think _____, now I think _____, because this year I saw _____.'" }],debrief:"Ask: 'Which belief has held the people in this advisory back the most? What would change if you all let it go at the same time?'",tip:"Expect emotion here — some students have carried an 'I'm bad at math' story for years."},
+{title:"Teach Your Brain",hook:"If you can explain your brain to someone else, you actually understand it.",materials:["MindPrint one-pagers","index cards"],conn:"Being accurately described by someone who has observed you — 'I can see that in you because you always...' — is one of the deepest belonging experiences available.",peer:"The partner observation ('what I recognized in what you said, because I've watched you this semester') creates a moment of genuine mutual witness that deepens peer bonds significantly.",teacherConn:"Ask students to submit their 'brain talk' summary to you. Reading 30 brain profiles gives you one of the richest pictures of your advisory group you'll ever have — and allows you to tailor how you support each student.",steps:[{t:"0–5",s:"Frame: 'Last semester you read your profile. Today you become the expert.' Show strong vs. weak brain talk."},{t:"5–13",s:"Prep: students bullet-point their profile in plain language — 1 strength with a real classroom example, 1 challenge with a real classroom example, 1 strategy actually tried."},{t:"13–20",s:"<span class='conn-step'>2-minute brain talks:</span> Partner A talks for 2 minutes. B listens without interrupting. B then responds: 'What I recognized, because I've watched you this semester, is _____.' Switch."},{t:"20–24",s:"Pairs share one moment of recognition with the full group."},{t:"24–25",s:"Write one question about your brain you want to answer by the end of the year."}],debrief:"Ask: 'What does it feel like to be accurately described by someone who knows you? Why is that rare?'",tip:"The partner observation is the magic move. Model it yourself first."}
+]},
+{num:2,domain:"Working Memory",sub:"Strategy Showdown · Teaching What You Know",mp:"Memory strategy matching to profile",out:"Personal memory toolkit + teaching mastery",conn:"Teaching a peer deepens understanding for both • Explaining your thinking is a relational skill",gradeNote:"7th semester 2: find one memory strategy that genuinely fits this student's brain — and experience explaining that to someone else.",activities:[
+{title:"Memory Strategy Showdown",hook:"Studying harder doesn't work. Studying smarter — for YOUR brain — does.",materials:["8 vocabulary terms per round","strategy instruction cards"],conn:"Discovering that your best strategy doesn't work for your partner — and understanding why — builds genuine curiosity about how other people think.",peer:"Students who discover their partner learns differently stop judging each other's study habits and start genuinely helping each other study more effectively.",teacherConn:"After this session, ask students which strategy won for them. Use that knowledge when you assign study guides — offer multiple formats so different memory strategies are all supported.",steps:[{t:"0–3",s:"'All of you have been studying. Some of you have been studying in ways your brain hates. Today we run the experiment.'"},{t:"3–9",s:"Round 1 — Elaborative interrogation: ask 'why is this true?' for each of 8 terms. Self-test. Score."},{t:"9–15",s:"Round 2 — Chunking and restating: group 8 new terms into 3 categories, explain each aloud in one sentence. Self-test. Score."},{t:"15–19",s:"Compare scores with a partner. Check MindPrint verbal reasoning — does it predict which method won?"},{t:"19–23",s:"<span class='conn-step'>Partner strategy share:</span> each person explains why their winning strategy works for them. Partner asks: 'Which class would this work in for you?'"},{t:"23–25",s:"Commit to one strategy. Partner holds accountability for one week."}],debrief:"Ask: 'Did your partner's winning strategy make sense for their MindPrint? How does that change how you'd help them study?'",tip:"If partners got the same result, dig into why — was it the content or the style?"},
+{title:"The Forgetting Curve Fix",hook:"You forget 70% of what you learn within 24 hours. Here's how to stop it.",materials:["Forgetting Curve graph (display)","study session redesign worksheet"],conn:"Redesigning study habits together — and honestly challenging each other on what's realistic — is both intellectual and relational.",peer:"Students develop the skill of giving 'realistic' feedback to each other — honest, caring, not softened — which is the foundation of genuine academic partnership.",teacherConn:"Share the Forgetting Curve graph with your whole class. When students understand why reviewing material matters, they're more receptive to your homework assignments and review sessions.",steps:[{t:"0–4",s:"Display the Forgetting Curve. '70% gone in 24 hours without review. With spaced review: 90% retained.'"},{t:"4–10",s:"Students reconstruct their last study session honestly: when, how long, method, whether they tested themselves."},{t:"10–17",s:"Redesign using spaced review + retrieval practice: plan 3 sessions, close notes and write everything remembered at end of each."},{t:"17–22",s:"<span class='conn-step'>Realistic challenge:</span> partner reads the redesigned plan and asks: 'What's the most likely way this plan falls apart? How will you actually make yourself do it?'"},{t:"22–25",s:"Commit to the plan for one upcoming test. Partner checks in after."}],debrief:"Ask: 'If a close friend was about to fail a test using a bad study strategy, what would you say to them? Have you said that to yourself?'",tip:"The 'realistic challenge' moment requires safety — make sure partners feel comfortable being honest first."}
+]},
+{num:3,domain:"Organization & Planning",sub:"Danger Zone Diagnosis · Systems That Survive Real Life",mp:"Personalized planning tools",out:"Reliable daily system + peer accountability",conn:"Being honest about where systems fail • Having someone who checks in, not just checks up",gradeNote:"By semester 2, students know where their system fails. The work is honest diagnosis and one targeted upgrade — supported by a peer who knows their pattern.",activities:[
+{title:"The Danger Zone",hook:"Your system doesn't fail randomly. It fails at the same moment every week.",materials:["Weekly schedule template","sticky notes","marker"],conn:"Sharing your specific organizational failure point with a peer who then commits to helping you — not fixing it, just noticing — is a small act of trust that deepens relational bonds.",peer:"Accountability pairs who know each other's 'danger zone' check in with genuine understanding rather than generic 'did you do it?' — transforming accountability from surveillance to care.",teacherConn:"After the danger zone maps are created, ask: 'What does your danger zone tell you about what you need from your teachers?' Use the answers to adjust your assignment release timing or reminder systems.",steps:[{t:"0–3",s:"'Successful people don't have better willpower — they have better systems for the specific moment their system falls apart.'"},{t:"3–11",s:"Students map their week visually. Circle the 1–2 most chaos-prone moments. Write the 'danger zone' moment specifically."},{t:"11–17",s:"Brainstorm 3 possible protective habits. Choose the most realistic one — the most likely to survive real life."},{t:"17–22",s:"<span class='conn-step'>Danger zone pairs:</span> students share their danger zone and chosen fix. Partner asks: 'What's most likely to still go wrong? Is there a simpler version of this habit?'"},{t:"22–25",s:"Partners commit to a specific check-in. Write it in both planners."}],debrief:"Ask: 'What's the difference between a partner who checks up on you and one who checks in on you?'",tip:"Keep the danger zone pairs stable through this cycle — consistency builds real trust."},
+{title:"Time Reality Check",hook:"You think you have more time than you do. You've always been wrong. Let's fix that.",materials:["Time estimate worksheet","planner"],conn:"Admitting that you regularly underestimate time is almost universal. Laughing about it together and then helping each other build more realistic plans turns a solo failure into a shared project.",peer:"The trio 'reality editor' protocol gives each student two external perspectives on their planning — reducing the isolation of solo planning and building shared planning vocabulary.",teacherConn:"The planning fallacy (1.5x rule) that students learn here is worth naming explicitly when you assign projects: 'Add 50% more time than you think you need.' Students who've done this activity will know why immediately.",steps:[{t:"0–4",s:"Survey: 'How long does a one-page essay take you?' Answers are almost always 2–3x less than reality."},{t:"4–10",s:"Students pick 3 regular assignments. Estimate time, then recall how long each actually took. Calculate the gap."},{t:"10–16",s:"Teach the planning fallacy: multiply your estimate by 1.5. Apply to this week's homework."},{t:"16–21",s:"Apply the 1.5x rule. Does it fit in available time? Which assignment needs to start sooner?"},{t:"21–24",s:"<span class='conn-step'>Trio time check:</span> groups of 3 share their week plan. Each person plays 'reality editor' — pointing out one optimistic item and suggesting one adjustment."},{t:"24–25",s:"Commit to tracking actual time on 2 assignments. Report back next session."}],debrief:"Ask: 'Why do humans consistently underestimate how long things take? What would change if you planned for how long things actually take?'",tip:"Having students report actual vs. estimated times next session makes this a longitudinal experiment."}
+]},
+{num:4,domain:"Focus & Attention",sub:"Flow State Lab · Protecting Each Other's Focus",mp:"Sustained attention practice",out:"Longer productive focus blocks + advisory focus culture",conn:"Shared focus as community practice • Witnessing each other's effort",gradeNote:"By semester 2, students can handle the deeper concept of 'flow.' The advisory community has enough trust to make shared silence feel safe rather than awkward.",activities:[
+{title:"Flow State Lab",hook:"There's a mental state where time disappears and you do your best work. Today we try to find it.",materials:["Real coursework or preferred challenging task","refocus technique cards","timer"],conn:"Working hard in shared silence — and naming what that experience was like together — builds a kind of wordless trust between advisory members.",peer:"Students who set a micro-intention aloud to a partner before the focus block demonstrate higher commitment rates — the social contract of being witnessed creates accountability.",teacherConn:"After students experience flow, ask them: 'What conditions in your teachers' classes make flow most possible?' Their answers are direct classroom design feedback from students who can now articulate it.",steps:[{t:"0–5",s:"What is 'flow'? The state where challenge meets skill and time disappears. 'When have you experienced this? Not in school — anywhere.'"},{t:"5–8",s:"Set up: phone away, materials ready. Students set a micro-intention aloud to a partner: 'In the next 15 minutes I am going to _____ and I will know it worked if _____.' "},{t:"8–23",s:"<span class='conn-step'>Shared advisory deep work block:</span> 15 minutes of silent, focused individual work. Advisor models working — no circulating."},{t:"23–25",s:"Immediate debrief circle: 'Raise your hand if you hit something close to flow. What did it feel like? What pulled you out?'"}],debrief:"Ask: 'What would it feel like if every advisory session started with 10 minutes of shared focus?'",tip:"Model the deep work block yourself. Sit down, work, don't circulate. Students notice."},
+{title:"My Focus Budget",hook:"Your attention is a resource. Right now, someone else is spending it.",materials:["Attention audit worksheet","phone (for screen time check if available)"],conn:"Students sharing their actual screen time numbers — both vulnerable and connective — removes the isolation of 'I'm the only one with a problem.'",peer:"The shared screen time reveal normalizes an experience most students carry as private shame — and transforms it into a shared design challenge the advisory can work on together.",teacherConn:"When you assign homework, understanding that your students' 'available time' is significantly reduced by screen use helps you calibrate the realistic scope of assignments and reduces student dishonesty about why work isn't done.",steps:[{t:"0–5",s:"'Your attention is worth money to companies. They built teams of engineers to capture it. Today you take stock of what you've been giving away.'"},{t:"5–11",s:"Attention audit: estimate daily minutes per major distraction. If available, check actual screen time. Note the gap."},{t:"11–16",s:"<span class='conn-step'>Screen time reveal (voluntary):</span> who's willing to share their number? Show of hands by range."},{t:"16–21",s:"Focus budget: 'You have roughly 4 productive focus hours. Here's how they're actually being spent.'"},{t:"21–24",s:"Each student names one reallocation. Partners help each other make it realistic."},{t:"24–25",s:"One phone boundary committed to. Partner holds accountability."}],debrief:"Ask: 'If your phone had a cost — a dollar every time you picked it up during homework — how much would you have spent this week?'",tip:"Keep the screen time reveal voluntary and non-judgmental."}
+]},
+{num:5,domain:"Flexible Thinking",sub:"Resilience in Community · Reframing Together",mp:"Growth under pressure",out:"Personal reframe toolkit + peer support in hard moments",conn:"Receiving support during struggle • Giving encouragement that's specific and real",gradeNote:"The pivot and reframe skills become most powerful when students trust that their advisory has their back when things go wrong.",activities:[
+{title:"The Mid-Task Curveball",hook:"Plans change. Usually at the worst time. Let's practice.",materials:["Planning task handout","timer","reframe phrase cards (blank)"],conn:"Experiencing a sudden change together — and naming the emotional reaction honestly — creates real empathy between students.",peer:"The 'reaction round' where each person names their immediate emotional response in one word normalizes emotional experience and builds the empathy students need to support each other under pressure.",teacherConn:"After this activity, students are more receptive when plans change in your class. Name the reframe skill: 'This is a curveball — what's your second approach?' Students who've practiced will know what to do.",steps:[{t:"0–3",s:"'Flexible thinking matters most exactly when things go sideways. Today things go sideways — on purpose.'"},{t:"3–10",s:"Students begin a planning task. At minute 7: 'New information: the due date has moved up by 3 days and one of your sources is unavailable.' Watch the reactions."},{t:"10–14",s:"<span class='conn-step'>Reaction round:</span> go around the group — each person names their immediate emotional response in one word. Then: 'Which response was most useful? Which got in the way?'"},{t:"14–19",s:"Build 3 personal reframe phrases: 'When I feel _____, I'll say to myself: _____.' Must be honest."},{t:"19–24",s:"Partner authenticity check: partner rates each phrase 1–3 on 'would I actually believe this if I was panicking?' Only keep the ones rated 3."},{t:"24–25",s:"Cards filed in planner. Use within 2 weeks and report back."}],debrief:"Ask: 'Which person in this advisory has a reframe that you wish you had? Would you borrow it?'",tip:"The emotional reaction round can be surprisingly powerful. Give it real time."},
+{title:"My Pivot Collection",hook:"You've already been resilient this year. You just didn't call it that.",materials:["Pivot Collection worksheet","sticky notes"],conn:"Having a peer name your resilience — accurately, from real observation — is one of the most moving experiences in advisory.",peer:"Students who hear their resilience named by a peer who was there to witness it develop a more stable academic self-concept — one that persists through future setbacks.",teacherConn:"When a student struggles in your class, reference their resilience signature: 'What's your first move when things go wrong? You know this about yourself from advisory.' It reactivates learned self-knowledge.",steps:[{t:"0–4",s:"'Think of one moment this year where a plan failed and you found another way. It doesn't have to be big. It just has to be real.'"},{t:"4–13",s:"Students document 2–3 pivot moments: situation → what failed → what they did → what happened."},{t:"13–18",s:"Extract the pattern: 'What's your first move when things go wrong? What do you always do?'"},{t:"18–23",s:"<span class='conn-step'>Peer reflection:</span> partners read each other's pivot collections. Then: 'The resilience skill I see in your pivots that you didn't name yourself is _____, and I've seen it in you when _____.'"},{t:"23–25",s:"Students add: 'My resilience signature is _____.'" }],debrief:"Ask: 'Why do we almost never name each other's resilience out loud? What would change if we did it regularly?'",tip:"The 'you didn't name it' observation is the pivot point. It should feel like a gift, not an evaluation."}
+]},
+{num:6,domain:"Relationships & Belonging",sub:"Deeper Communication · Repairing and Deepening Bonds",mp:"High-stakes communication",out:"Repair skills + authentic belonging",conn:"Repairing relationships after conflict • Being present for someone who is struggling",gradeNote:"By this point, most advisory groups have had at least one conflict or drift. This cycle addresses it directly — giving students the skills to repair and go deeper, not just smooth over.",activities:[
+{title:"Repair Practice",hook:"Every important relationship you'll ever have will have a conflict. What you do next determines everything.",materials:["Repair protocol card","scenario cards"],conn:"Learning to repair a relationship — and actually practicing it in a space that feels safe — is one of the most important relational skills humans can develop.",peer:"Students who practice repair understand that relationships can withstand conflict — this makes them better teammates, project partners, and friends when the inevitable friction arises in class.",teacherConn:"The repair framework (acknowledge → take responsibility for your part → suggest a path forward) works just as well for student-teacher conflicts. Teach it openly and invite students to use it with you.",steps:[{t:"0–4",s:"'What happens when conflicts go unrepaired in school? In families? At work?' Take 2–3 genuine responses."},{t:"4–10",s:"Teach the 3-step repair: Acknowledge the other person's experience → Take responsibility for your part → Suggest one path forward."},{t:"10–17",s:"<span class='conn-step'>Scenario pairs:</span> realistic 7th grade scenario (group project tension, friend group awkwardness). Each person practices the full repair. Switch scenarios and roles."},{t:"17–22",s:"'Which step was hardest? Acknowledging their experience? Taking your part? Or the path forward?'"},{t:"22–25",s:"Private reflection: 'Is there a real repair I've been avoiding? What would it cost me to do it?'"}],debrief:"Ask: 'What's the difference between an apology and a repair? Have you ever received a repair instead of an apology?'",tip:"Keep private reflections private. Don't ask for public sharing of real conflicts."},
+{title:"Deep Listening Lab",hook:"Most people listen to respond. Listening to understand is a completely different skill.",materials:["Conversation topic cards","listening protocol cards"],conn:"Being fully listened to — without interruption, advice, or evaluation — for even 3 minutes is a rare and moving experience.",peer:"Students who experience genuine deep listening from a peer develop the capacity to offer it — creating a relational culture in advisory that transforms how students support each other across all shared classes.",teacherConn:"The deep listening rules — no interrupting, no advice unless asked, no story-topping — are exactly the skills students need for productive small-group discussion in your class. Reference them during classroom discussions.",steps:[{t:"0–4",s:"'When's the last time someone truly listened to you — not just waited for you to finish? What did it feel like?'"},{t:"4–8",s:"Teach the Deep Listening rules: no interrupting, no advice unless asked, no story-topping, no phone, make eye contact."},{t:"8–19",s:"<span class='conn-step'>Deep Listening pairs:</span> Partner A speaks for 4 minutes on a meaningful topic. Partner B only listens — no words, just presence. Switch."},{t:"19–23",s:"'What was it like to be listened to that way? What was hardest about listening that way?'"},{t:"23–25",s:"Whole group: 'Who in your life deserves that kind of listening from you this week?'"}],debrief:"Ask: 'How would school feel different if every conversation in this building used those listening rules?'",tip:"The silence during deep listening can feel uncomfortable — resist the urge to break it."}
+]},
+{num:7,domain:"Goal Setting & Growth",sub:"Year-One Goal Review · Celebrating the Community",mp:"Honest self-assessment + peer witness",out:"Ownership + forward momentum + gratitude",conn:"Being witnessed in growth • Expressing genuine gratitude to peers",gradeNote:"The end of 7th grade advisory is a significant moment. Students have spent a year building something together. The activities should feel like a celebration, not a wrap-up checklist.",activities:[
+{title:"Goal Reckoning",hook:"You set a goal in semester 1. Let's look it in the eye.",materials:["Semester 1 goal cards (returned)","reflection worksheet"],conn:"Being honest about a goal you didn't fully achieve — in front of peers who witnessed your commitment — is an act of genuine courage and trust.",peer:"The trio format for goal reckoning ensures every student is received with curiosity and warmth — modeling the exact culture of growth they'll carry into 8th grade and beyond.",teacherConn:"Goal reckoning conversations develop the academic maturity students need to respond productively to your written feedback. Students who can evaluate their own goals honestly can do the same with your comments on their work.",steps:[{t:"0–3",s:"Advisor returns semester 1 goal cards. Pause: 'These were written by a slightly younger version of you. Be kind to them.'"},{t:"3–10",s:"Students score progress 0–10. Write honestly: what worked, what didn't, what was in their control vs. not."},{t:"10–16",s:"<span class='conn-step'>Goal reckoning trios:</span> each person shares their score and one honest lesson. Group listens. Then each person offers: 'What I saw from the outside was _____.'"},{t:"16–22",s:"Whole group: 'Who wants to share their goal lesson? Not their score — their lesson.' Receive each with genuine attention."},{t:"22–25",s:"Update or renew goal for summer and 8th grade. File for fall."}],debrief:"Ask: 'If your goal didn't go perfectly, what does that tell you — about the goal, or about yourself as a goal-setter, or about what you needed?'",tip:"Watch for inflated 10s and deflated 1s — both need a gentle reframe."},
+{title:"Year One Brain Summary + Advisory Appreciation",hook:"You've built something together this year. Before you leave, notice it.",materials:["Brain Summary one-pager","appreciation cards (one per student)"],conn:"Giving specific, written appreciation to each person in your advisory community — and receiving it — is one of the most powerful belonging experiences available.",peer:"The written appreciation cards become reference documents students keep — pulled out in moments of doubt to remind themselves of what their peers genuinely see in them.",teacherConn:"The Brain Summary students create is one of the most useful intake documents you'll receive as an 8th grade teacher. Ask students if they'd be willing to share it with you in September — it will transform how quickly you can support each student.",steps:[{t:"0–3",s:"'Two things today. One is about you. One is about us.' Frame both as worthy of real attention."},{t:"3–13",s:"Brain Summary: top strength with evidence, biggest challenge with strategy, biggest growth moment, one question still unanswered."},{t:"13–22",s:"<span class='conn-step'>Advisory Appreciation Round:</span> each student has one index card per classmate. Write one specific, genuine observation — something you actually noticed this year. Not 'you're nice' — something real. Collect and distribute."},{t:"22–25",s:"Students read appreciation cards silently. Advisor closes: 'You built this community. It exists differently because each one of you was in it.'"}],debrief:"Ask: 'What's one thing you know about someone in this advisory that you didn't know in September?'",tip:"Appreciation cards must be written BEFORE distributing — generic notes undermine the exercise. Consider doing it the prior session as homework."}
+]}
+]
+},
+
+g8:{
+s1:[
+{num:1,domain:"Understanding My Brain",sub:"Profile to Advocacy · Two Years, New Eyes",mp:"Profile → self-advocacy → HS preparation",out:"Self-advocacy + strategic self-knowledge",conn:"Advocating for yourself as a relational skill • Being known by your teachers",gradeNote:"8th graders have seen their MindPrint. The next level is using that data to advocate for themselves — clearly, professionally, and without apology.",activities:[
+{title:"From Awareness to Advocacy",hook:"Knowing your brain is step one. Using that knowledge to ask for what you need is the actual skill.",materials:["MindPrint one-pagers","advocacy script template","partner feedback card"],conn:"Self-advocacy is fundamentally a relational skill — it requires explaining yourself clearly, reading your audience, and making a request without defensiveness.",peer:"Practicing the self-advocacy script with a peer first dramatically reduces the anxiety of the real teacher conversation — students arrive having already heard 'that was clear' or 'that felt defensive' from someone they trust.",teacherConn:"When students practice self-advocacy here, they become better at requesting accommodations, clarifying expectations, and explaining why they're struggling — all conversations that benefit your teaching as much as their learning.",steps:[{t:"0–4",s:"'In 7th grade you learned what your brain does. In 8th grade you learn to use that to get what you need — from teachers, from coaches, from the adults in your life.'"},{t:"4–10",s:"Students identify 1 challenge area that still costs them academically. Write the class where it shows up and what they've already tried."},{t:"10–17",s:"Draft a self-advocacy script: 'I've noticed I struggle with _____ because of _____. I've tried _____. I'm wondering if we could _____.' Not a complaint. Not an excuse."},{t:"17–22",s:"<span class='conn-step'>Role play pairs:</span> one plays teacher, one plays self. Teacher-player gives honest feedback: 'That felt defensive' / 'That was clear' / 'I wanted to help after hearing that.'"},{t:"22–25",s:"Commit to one real teacher conversation this week using the script."}],debrief:"Ask: 'What's the difference between making an excuse and advocating for yourself?'",tip:"Some students will find this excruciating. Normalize: 'The discomfort is the skill gap. You're building something real right now.'"},
+{title:"Profile vs. Reality",hook:"Does your 7th grade brain summary still fit the person sitting here?",materials:["7th grade Year One Brain Summary","current MindPrint","comparison worksheet"],conn:"Sharing what has genuinely changed — and what hasn't — with a peer who has known you for over a year is a profound belonging moment.",peer:"Students who articulate their own growth to a peer who witnessed it develop a more stable and accurate self-concept — one grounded in evidence rather than anxiety.",teacherConn:"Students who can identify what has genuinely changed in their learning approach are more receptive to your new expectations. They've practiced updating their self-model — they can update their classroom strategies too.",steps:[{t:"0–4",s:"Advisor distributes 7th grade Brain Summaries. 'These were written by the 7th grade version of you. Let's see if they still fit.'"},{t:"4–12",s:"Three-column comparison: Same / Changed / New understanding. Use actual data — not just feelings."},{t:"12–17",s:"Each student names the one thing that has genuinely shifted in how they understand their brain — with evidence."},{t:"17–22",s:"<span class='conn-step'>Growth witness pairs:</span> students share their 'changed' column. Partner responds: 'I've watched you this year and I'd add _____ to your changed column, because I noticed _____.'"},{t:"22–25",s:"Write one new question about their brain to investigate this year."}],debrief:"Ask: 'What does it mean to be seen as someone who has grown by someone who was there to watch it happen?'",tip:"Make sure the Year One Brain Summaries are returned — these are meaningful documents."}
+]},
+{num:2,domain:"Working Memory",sub:"Advanced Strategy + Teaching Others · Study Architecture",mp:"Cognitive load mastery + peer teaching",out:"Deep memory system + collaborative learning culture",conn:"Teaching is the deepest form of care for a peer's learning • Study partnerships as real relationships",gradeNote:"8th graders are ready to move past finding a strategy to teaching it, refining it, and applying it to genuinely high-stakes material.",activities:[
+{title:"Memory Strategy Smackdown",hook:"Three strategies. One winner. And the winner depends on YOUR brain.",materials:["3 sets of 8 vocabulary terms","strategy instruction cards","scoring sheet"],conn:"Discovering you and your partner learned differently — and understanding why based on your profiles — replaces judgment with curiosity.",peer:"The strategy-matching discussion teaches students to connect what they know about their partner's MindPrint profile to concrete learning recommendations — a sophisticated peer support skill.",teacherConn:"After this lab, share which strategies performed best across your advisory group. This data helps you vary how you present material — offering elaborative interrogation prompts alongside memory palace structures reaches more learners.",steps:[{t:"0–3",s:"'Today you find out once and for all which memory strategy fits your brain — by running the actual experiment.'"},{t:"3–9",s:"Round 1 — Elaborative interrogation: ask 'why is this true?' for 8 terms. 2 min. Test. Score."},{t:"9–14",s:"Round 2 — Memory palace: place 8 new terms in rooms of a building you know. 2 min. Test. Score."},{t:"14–19",s:"Round 3 — Spaced retrieval: study 8 new terms, wait 3 minutes, then write everything you remember."},{t:"19–23",s:"<span class='conn-step'>Strategy matching discussion:</span> compare results with 2 peers. Each explains their winning strategy and connects it to their MindPrint. Peers ask: 'Does that match what I know about how you learn?'"},{t:"23–25",s:"Commit to one strategy for the next test."}],debrief:"Ask: 'If you knew the most effective way for your best friend to study, would you tell them? How would you say it without it sounding like criticism?'",tip:"Students who come in as strong studiers sometimes score lower — discuss the difference between 'familiar' and 'effective.'"},
+{title:"Study Architecture Lab",hook:"One marathon session is the worst way to study. Here's what actually works — and why.",materials:["Study Architecture blueprint worksheet","calendar view for next 2 weeks"],conn:"Building a study partnership where two people understand each other's learning styles and check in on each other's plans is one of the most valuable things advisory can produce.",peer:"Study partnerships that launch in advisory — where trust is already built — are more likely to involve honest accountability than study groups formed out of convenience.",teacherConn:"When students design study architectures using spacing and retrieval practice, they get more out of your class because they retain more between sessions. You can reinforce this by building brief retrieval practice into your own class openers.",steps:[{t:"0–4",s:"'Who has pulled an all-nighter or crammed the night before? Did it work? Not just to pass — to actually learn?'"},{t:"4–11",s:"Students redesign their study process: space it over multiple sessions, use retrieval practice (not re-reading), switch subjects between sessions (interleaving)."},{t:"11–17",s:"Build a real study architecture for an upcoming test: 3 sessions minimum, spaced over at least 3 days."},{t:"17–22",s:"<span class='conn-step'>Study partner launch:</span> students pair with someone with a different MindPrint profile. Share architectures and commit to one check-in before the test."},{t:"22–25",s:"Study partnerships noted by advisor. Partners check in with results after the test."}],debrief:"Ask: 'If you built a study architecture for a close friend taking the same test, what would you include that you've left out for yourself?'",tip:"Keep study partnerships stable through semester 1. Brief consistency builds real accountability."}
+]},
+{num:3,domain:"Organization & Planning",sub:"Semester Systems · Planning for What Matters",mp:"Long-range planning independence",out:"Full system independence + HS-ready planning",conn:"Building a shared accountability culture • Planning with awareness of how your choices affect people around you",gradeNote:"8th grade organization is about independence from external scaffolding — and beginning to plan with awareness of how your choices affect people around you.",activities:[
+{title:"The Semester Command Center",hook:"Everything you need to succeed this semester is knowable right now. Let's make it visible.",materials:["Planner or Google Calendar","semester-at-a-glance template","colored pens"],conn:"Students share their semester view with a partner and name the moments they're most worried about — not just logistically, but personally.",peer:"Sharing a semester overview with a partner who asks genuine questions about high-risk weeks creates a form of advance planning support that is more effective than any self-imposed deadline.",teacherConn:"Students who build a semester command center in advisory arrive to your class aware of upcoming convergence points. Consider asking all teachers on a student's schedule to share major deadlines — it makes the command center more complete and more useful.",steps:[{t:"0–3",s:"'Most students react to their semester. Today you design yours.'"},{t:"3–12",s:"Build a semester overview: all known deadlines, tests, commitments, sports, family events for 10 weeks."},{t:"12–17",s:"Identify the 3 most dangerous weeks — convergence of deadlines, stress, or external commitments. Mark in red."},{t:"17–22",s:"<span class='conn-step'>Partner dangerous week share:</span> students share their 3 red weeks and what makes them dangerous — including personal or family context if they choose. Partner offers one specific suggestion."},{t:"22–25",s:"Build one protective action for the highest-risk week. It goes in the planner today."}],debrief:"Ask: 'What would have to change about how you're currently operating to make your semester command center actually work?'",tip:"The 'dangerous weeks' share often surfaces real personal context. Receive this carefully."},
+{title:"High Stakes Backwards Map + Contingency",hook:"A good plan accounts for what happens when the plan fails.",materials:["Backwards mapping template","contingency planning section"],conn:"Having a peer challenge your plan — kindly, specifically — is a gift that most students have never received. This activity teaches planning and the relational skill of honest, caring feedback.",peer:"Partners who learn to give honest, kind challenge (vs. validation or harsh criticism) become genuinely useful thinking partners — a skill that transfers to every collaborative context.",teacherConn:"When you assign projects, make backwards mapping an explicit step. Students who've done it in advisory will know what you mean, and explaining it to classmates who haven't deepens their own understanding.",steps:[{t:"0–3",s:"Students name their most significant upcoming project (3+ weeks). The kind that can genuinely affect their grade."},{t:"3–9",s:"Backwards map in full: 5+ steps, realistic time estimates, the step that scares them most (starred)."},{t:"9–16",s:"Contingency planning: 'If the starred step takes twice as long, what's my recovery plan? Who will I ask for help?'"},{t:"16–22",s:"<span class='conn-step'>Plan challenge pairs:</span> partner reads the map and asks: 'Where is this most likely to fall apart? Is your contingency plan realistic or aspirational?' Honest pushback, caring delivery."},{t:"22–25",s:"Revise based on feedback. Transfer all dates to planner."}],debrief:"Ask: 'What's the difference between a friend who tells you what you want to hear and one who tells you what you need to hear?'",tip:"The honest vs. nice tension in feedback is worth naming directly."}
+]},
+{num:4,domain:"Focus & Attention",sub:"Advanced Deep Work · Protecting Focus as a Value",mp:"Sustained attention + deep work culture",out:"Cognitive endurance + advisory focus norms",conn:"Collective commitment to focus as a form of mutual respect • Deep work as a shared achievement",gradeNote:"8th graders can handle the 'attention economy' framing — they understand their attention is being competed for by billion-dollar companies.",activities:[
+{title:"The Attention Economy",hook:"The most valuable thing you own isn't your phone. It's your attention. And you might be giving it away.",materials:["Attention audit worksheet","screen time data (phone, if available)"],conn:"Sharing screen time data — and the guilt or defensiveness that comes with it — is a connecting experience. Doing it together removes the isolation of 'I'm the only one with a problem.'",peer:"When students normalize their screen time struggles together, they create peer permission to make different choices — something no individual willpower effort can achieve alone.",teacherConn:"Students who understand the attention economy are more aware of what they're giving up when they use their phone in class. The framing ('billion-dollar companies vs. my learning') makes the teacher-phone conflict feel less personal.",steps:[{t:"0–5",s:"'Social media companies employ thousands of engineers whose only job is to make you open the app one more time. Today you figure out how well they're doing — on you specifically.'"},{t:"5–12",s:"Audit: estimate daily minutes per distraction. Check actual screen time if available. Calculate the gap."},{t:"12–17",s:"<span class='conn-step'>Advisory screen time moment:</span> students share their number voluntarily, by range. '4 hours a day. What would you do with 4 hours of focus per day?' Let the silence land."},{t:"17–22",s:"Focus budget: 4 productive hours on a school day. Here's where they're actually going."},{t:"22–25",s:"One reallocation + one phone boundary. Partner accountability for 2 weeks."}],debrief:"Ask: 'If you reclaimed 2 hours per day of focused time, what would you build? What's standing between you and doing that?'",tip:"Frame screen time as a design problem (addictive by design), not a character problem."},
+{title:"The HS Focus Simulation",hook:"In high school, no one will structure your study time for you. Let's see how that goes.",materials:["Real coursework","attention recovery technique card","self-assessment rubric"],conn:"Going through a hard experience together — and naming what was difficult — creates cohesion. The shared debrief of 'what happened when no one was managing us' is both humbling and connecting.",peer:"Students who witness each other succeeding at independent focus build mutual respect and accountability — 'if they can do it, I can do it' becomes a genuine group norm.",teacherConn:"The HS Focus Simulation prepares students for your class by building independent study muscles. Reference it when you assign independent work: 'This is your advisory simulation — in real life now.'",steps:[{t:"0–4",s:"'In high school you'll have 90-minute periods, study halls with no one checking on you, projects with no daily reminders. Today: 20 minutes with no teacher management.'"},{t:"4–7",s:"Students set their own intention, select their own material, set up their environment. Advisor withdraws."},{t:"7–23",s:"<span class='conn-step'>Shared independent deep work block:</span> 20 minutes. No teacher prompts. Attention recovery is the student's responsibility. The advisory's shared commitment to silence is part of the point."},{t:"23–25",s:"Self-assessment: output quality, focus rating 1–10, technique used, what would be different next time."}],debrief:"Ask: 'How was that different from how you normally study? What happened in the room when everyone committed to focus together?'",tip:"Resist the urge to manage the room during 20 minutes. The unmanaged experience — including its difficulty — is the lesson."}
+]},
+{num:5,domain:"Flexible Thinking",sub:"Resilience as a Competitive Skill · Supporting Each Other Through Hard Things",mp:"Adaptability under real pressure",out:"Resilience profile + peer support culture",conn:"Being a genuine support for someone under pressure • Receiving support without deflecting",gradeNote:"8th graders face real pressure — grades, high school placement, social complexity. Resilience depends on having people who know what you need when things get hard.",activities:[
+{title:"Resilience Profile",hook:"Resilience isn't random. It has a pattern in each person. Today you map yours.",materials:["Resilience Profile worksheet","advisory partner cards"],conn:"Sharing your resilience pattern — including what doesn't help when you're struggling — gives your advisory peers genuinely useful information about how to support you.",peer:"Students who share their full resilience pattern (including 'what does NOT help') give each other a user guide for genuine support — transforming advisory from a place of generic encouragement to specific, effective care.",teacherConn:"When a student shares their resilience profile pattern with you, it tells you exactly how to support them when they're struggling in your class. What seems like stubbornness or avoidance may be a predictable resilience response you can now name and redirect.",steps:[{t:"0–4",s:"'Resilience isn't bouncing back. It's bouncing forward. And every person does it differently. Today you learn your pattern and teach it to the people around you.'"},{t:"4–12",s:"Students write 3 setback moments: what type, how long they stayed stuck, what actually helped them move."},{t:"12–17",s:"Extract pattern: 'I recover fastest from _____ because _____. I stay stuck longest on _____. What helps most: _____. What does NOT help: _____.'"},{t:"17–22",s:"<span class='conn-step'>Teach your resilience pattern:</span> students share their full pattern — including 'what does not help' — with a partner. Partner commits to one specific behavior they'll offer when this person is struggling."},{t:"22–25",s:"Partners exchange 'support commitments' — written promises kept in planners."}],debrief:"Ask: 'Most people never tell the people around them what actually helps when they're struggling. Why not? What would change if everyone in this room knew?'",tip:"'What does NOT help' is often the most illuminating part. Give it real space."},
+{title:"The Pressure Test",hook:"Flexible thinking under pressure is the skill that separates students who adapt from ones who freeze.",materials:["Planning task handout","sudden change instructions (sealed, opened at minute 7)"],conn:"Watching how peers respond under pressure — and naming what they did well — builds deep mutual respect.",peer:"Students who see 'put-together' classmates also struggle under pressure understand each other at a new level — creating the psychological safety for genuine vulnerability in collaborative work.",teacherConn:"Students who've been through the Pressure Test respond better to unexpected classroom changes (schedule shifts, exam changes, etc.) because they've practiced and debriefed the response. Reference it when you introduce a change.",steps:[{t:"0–3",s:"'Today something goes wrong. On purpose. Your job is to notice what happens in you, and then make a choice about what happens next.'"},{t:"3–10",s:"Students begin a planning task. At minute 7: advisor opens sealed envelope and reads the change."},{t:"10–15",s:"<span class='conn-step'>Response observation:</span> trios debrief what each noticed in themselves. Not what they did — what happened in them. Frustration? Freeze? Immediate pivot?"},{t:"15–21",s:"Pairs: 'What did you notice in your partner's response that they might not have noticed in themselves?' Offer with kindness."},{t:"21–25",s:"Each student writes their one reframe phrase for next time. Partners keep a copy."}],debrief:"Ask: 'What did you learn about how you respond under pressure? Who in this room would you want next to you when things go wrong?'",tip:"'Who would you want next to you' is powerful — it names relational trust built over two years."}
+]},
+{num:6,domain:"Relationships & Belonging",sub:"High-Stakes Communication · Leadership and Repair",mp:"Communication in complex situations",out:"Collaborative leadership + lasting relational skills",conn:"Giving feedback that builds rather than deflates • Leading with relational intelligence",gradeNote:"8th grade relational work is about leadership and communication complexity. Students are ready to engage with feedback, repair, and advocacy at an adult level.",activities:[
+{title:"High-Stakes Conversation Lab",hook:"How you communicate under pressure — with a teacher, a teammate, a friend — determines what happens next.",materials:["ACE framework card","3 scenario cards","role play partner cards"],conn:"Practicing hard conversations in a safe space — and receiving honest feedback on how you came across — is the relational equivalent of a flight simulator.",peer:"The observer role — giving feedback using specific stems — is as valuable as the practice conversation itself. Students who learn to give precise, actionable feedback become better thinking partners in every group setting.",teacherConn:"The ACE framework (Acknowledge, Communicate, Explore) gives students a shared language for navigating disagreements with you. When you hear 'I want to acknowledge that...' you're seeing advisory skills transfer in real time.",steps:[{t:"0–4",s:"'By the time you're in the workforce, how you handle hard conversations will matter more than almost any technical skill. Today we start practicing.'"},{t:"4–9",s:"Teach ACE: Acknowledge the other person's perspective → Communicate your view clearly → Explore a path forward together."},{t:"9–17",s:"<span class='conn-step'>Role play lab:</span> pairs rotate through 2 of 3 scenarios (teacher grade disagreement, peer conflict, advocate for accommodations). Observer gives feedback: 'What landed well was ___.' / 'What I'd try differently is ___.' / 'It felt like you were ___.'"},{t:"17–22",s:"Whole group: 'Which scenario mapped to something real in your life right now?' Students name the situation."},{t:"22–25",s:"Each student drafts an opening sentence for one real conversation they've been avoiding."}],debrief:"Ask: 'What's the difference between being assertive and being aggressive? Where's that line in your own style?'",tip:"Model the feedback stems yourself before students use them."},
+{title:"Collaborative Leadership",hook:"Leadership isn't a title. It's what you do when others are looking to you.",materials:["Leadership moment reflection worksheet","feedback tool card"],conn:"Having peers recognize and name your leadership — specifically and publicly — is both empowering and connecting.",peer:"Students who receive 'feedback that builds' from a peer about a leadership moment leave with a clearer, more actionable understanding of their leadership strengths than any personality test can provide.",teacherConn:"The leadership skills students practice here — giving specific feedback, naming what worked and why, offering a concrete next step — are the same skills that make them effective peer reviewers in your class. Build on them explicitly.",steps:[{t:"0–4",s:"'Think of one moment this year where people were looking to you — in class, sport, friend group, or family. A leadership moment, even if you didn't call it that.'"},{t:"4–11",s:"Students write 3 leadership moments. For each: what they did, what worked, what they'd change, what it required of them relationally."},{t:"11–17",s:"Introduce 'feedback that builds': names what someone did specifically, explains why it worked, offers a concrete next step."},{t:"17–22",s:"<span class='conn-step'>Leadership peer feedback:</span> in pairs, students share one leadership moment. Partner gives full 'feedback that builds' response. Both reflect: 'What did your partner name that you hadn't noticed?'"},{t:"22–25",s:"Each student commits to one leadership moment they'll intentionally create in the last weeks of 8th grade."}],debrief:"Ask: 'What kind of leader do you want your peers to experience? Are you that leader right now? What's the gap?'",tip:"Some students don't see themselves as leaders — push gently on informal moments."}
+]},
+{num:7,domain:"Goal Setting & Growth",sub:"High School Vision · Data-Based Planning with Stakes",mp:"Data-based goal setting for HS readiness",out:"HS readiness planning + academic ownership",conn:"Making high-stakes commitments in front of people who matter • Being genuinely challenged by peers",gradeNote:"8th grade semester 1 goals carry real weight. Students need both the cognitive skill of data-based goal setting and the relational experience of making a significant commitment witnessed by a community that cares.",activities:[
+{title:"High School Vision Map",hook:"You're 9 months from high school. Who do you want to walk in as?",materials:["Vision Map template (large paper)","markers","MindPrint profiles"],conn:"Sharing a genuine vision for who you want to become — in front of people who know you — is one of the most courageous things a student can do.",peer:"The vision share circle teaches students to receive each other's ambitions seriously — a form of relational respect that transforms how they collaborate on everything from group projects to peer feedback.",teacherConn:"Students with a clear high school vision are easier to motivate when content is hard — they have a 'why' that extends beyond the assignment. Ask students to share their vision gap with you so you can reference it when they're struggling.",steps:[{t:"0–4",s:"'Forget grades for a second. Who do you want to be academically and relationally on the first day of high school? Not what you want to achieve — who you want to be.'"},{t:"4–12",s:"Vision Map: center = academic and relational version of themselves they want in 9th grade. Branches = habits, skills, relationships, capacities needed."},{t:"12–17",s:"Identify the one gap that would most change the trajectory. Skill, habit, relationship, or belief?"},{t:"17–22",s:"<span class='conn-step'>Vision share circle:</span> each person shares their center vision and their one gap. Group listens. Then each person offers: 'What I believe about your capacity to close that gap is _____, because I've seen _____.' "},{t:"22–25",s:"SMART goal targeting the gap. Signed. Advisory keeps copy."}],debrief:"Ask: 'What would you do differently in the next 9 months if you actually believed the vision you just described?'",tip:"The advisor shares their own vision for this group first — model vulnerability and specificity."},
+{title:"Layered Obstacle Architecture",hook:"The first plan will fail. Build for that.",materials:["Layered If-Then worksheet","goal card","accountability partner card"],conn:"Being challenged by a peer who takes your goal seriously enough to poke holes in your plan — kindly — is a deeply connective act.",peer:"The plan stress test teaches students to give genuinely useful feedback — honest, caring, not softened — which is one of the most valuable academic partnership skills available.",teacherConn:"When students have layered If-Then plans for their goals, they are more likely to bounce back after a setback rather than giving up. This resilience shows up in how they handle difficulty in your class, not just in advisory.",steps:[{t:"0–3",s:"'In 7th grade you built one If-Then plan. 8th grade: two layers deep. Because the first plan rarely survives contact with real life.'"},{t:"3–10",s:"Students list the 3 most realistic obstacles. Specific and honest."},{t:"10–17",s:"Layered If-Then: 'If _____ happens, I will _____. If that doesn't work, I will _____. The person I'll go to is _____.'"},{t:"17–22",s:"<span class='conn-step'>Plan stress test:</span> partners ask: 'Where is this most likely to fail? Is your second layer realistic or hopeful? Who is the actual person you'd call — and have you told them you might call?'"},{t:"22–25",s:"Revise. Commit. Semester 1 done. Partners named as accountability contacts."}],debrief:"Ask: 'Who in your life takes your goals seriously enough to push back on your plan? Have you given them permission to do that?'",tip:"'Have you told them you might call?' surfaces whether students have actual support systems or just theoretical ones."}
+]}
+],
+s2:[
+{num:1,domain:"Understanding My Brain",sub:"Two Years of Data · Transition Clarity · Leaving Well",mp:"Profile → HS strategy → self-authorship",out:"Strategic self-knowledge + HS transition clarity",conn:"Being witnessed across two years • Leaving a community with intention",gradeNote:"This is the final pass at MindPrint. Students synthesize everything. The relational layer is about being witnessed in two years of growth — and beginning to leave with intention.",activities:[
+{title:"Two-Year Brain Evolution",hook:"Who you are as a learner today is different from who you were in 7th grade. Prove it.",materials:["7th grade Brain Summary","current MindPrint","evolution worksheet"],conn:"Being witnessed in genuine growth — by peers who literally watched it happen — is one of the most profound belonging experiences available.",peer:"Partners who respond with a specific memory ('here's one moment I remember that proves it') give each other a kind of witnessed growth that no assessment can provide.",teacherConn:"The two-year evolution chart is one of the richest self-assessments students will ever produce. If you're a 9th grade advisor or teacher, ask incoming students to share it. The time you'll save building rapport is significant.",steps:[{t:"0–4",s:"Advisor distributes 7th grade Brain Summaries: 'Two years of school later — what's the same? What's different? Where's the proof?'"},{t:"4–13",s:"Evolution chart: same / genuinely changed / new understanding. Must include specific evidence — real classroom moments, actual changes in behavior."},{t:"13–18",s:"Name the one persistent pattern that has never changed across 2 years. Strength or challenge?"},{t:"18–23",s:"<span class='conn-step'>Two-year witness pairs:</span> partner responds: 'What I watched change in you across these two years is _____, and here's a specific moment I remember: _____.' "},{t:"23–25",s:"Write the headline: 'The most important thing two years of data tells me about how I learn is _____.'" }],debrief:"Ask: 'What does it mean to be seen — really seen — over a long period of time by people who were paying attention?'",tip:"Most powerful with stable advisory groups. Adjust 'partner who has known you' if groups have shifted."},
+{title:"The High School Transition Brief",hook:"In September, new teachers will know nothing about you. You get to change that.",materials:["Transition Brief template","partner review card"],conn:"Writing a genuine self-advocacy document — and having a trusted peer check it for honesty and clarity — is both a cognitive and relational act of care.",peer:"The partner review as 'HS advisor' gives students an external perspective on how they present themselves — often revealing gaps between how they see themselves and how they come across to others.",teacherConn:"The HS Transition Brief is the deliverable that could most directly benefit your colleagues in high school. Consider building a process where 8th graders can share it with their incoming 9th grade advisor.",steps:[{t:"0–3",s:"'Today you write an executive summary about yourself — for the adults who will support you in high school.'"},{t:"3–18",s:"Draft the HS Transition Brief: top 2 strengths with classroom examples / biggest academic challenge with strategies tried / 3 study strategies that work best / what I need from teachers / my goal for 9th grade."},{t:"18–23",s:"<span class='conn-step'>Partner review as HS advisor:</span> partner reads the brief as if meeting this student for the first time. 'What would I do differently for this student? What's still vague? What's the most important line?'"},{t:"23–25",s:"Revise. This document belongs to the student."}],debrief:"Ask: 'What's the difference between a document that makes excuses for you and one that advocates for you?'",tip:"Some students may choose to share their Transition Brief with parents or advisors. Celebrate that."}
+]},
+{num:2,domain:"Working Memory",sub:"Memory Mastery · Teaching and Auditing",mp:"Expert-level memory + teaching others",out:"Permanent memory system + study mentorship skills",conn:"Teaching as care • Honest self-audit with peer support",gradeNote:"8th graders who teach a memory skill solidify it. Those who audit their study habits honestly against what they know — with a peer who pushes them — close the knowing-doing gap.",activities:[
+{title:"Memory Coach",hook:"If you can teach a memory strategy, you actually own it. If you can't, you've been borrowing it.",materials:["Strategy teaching cards","new vocabulary set (8 terms)"],conn:"The act of genuinely trying to help someone learn — not just perform a lesson — requires tuning into how the other person receives information. That's a deep relational skill.",peer:"Students who teach a strategy discover gaps in their own understanding — and the safe space of the advisory partnership makes that discovery productive rather than embarrassing.",teacherConn:"Students who can teach their preferred study strategy to a peer can just as effectively explain it to you when asking for accommodations or modifications. The articulation skill built here transfers directly.",steps:[{t:"0–3",s:"'You've spent two years finding memory strategies. Today you figure out how well you actually know yours — by teaching it.'"},{t:"3–10",s:"Students prepare a 3-step explanation of their strongest memory strategy, with a live example. Not reading — explaining to someone who's never heard of it."},{t:"10–18",s:"<span class='conn-step'>Memory coach pairs:</span> each student teaches their strategy on the same 8-term set. Partner genuinely tries to learn using the taught strategy. Feedback: 'Did it work? What was unclear? What would you change?'"},{t:"18–23",s:"Switch strategies. Partner teaches theirs. Compare results."},{t:"23–25",s:"Final reflection: 'Which strategy am I going to use in high school — mine, my partner's, or a hybrid?'"}],debrief:"Ask: 'What's the difference between explaining something you know and explaining something you truly understand?'",tip:"Students who teach poorly learn the most — they discover gaps in their own understanding. Frame this as valuable, not embarrassing."},
+{title:"The Final Study Audit",hook:"You know what works. You don't always do what works. Let's close that gap.",materials:["Effective strategies list","self-audit rubric","partner accountability card"],conn:"The peer accountability conversation — honest, specific, caring — is the relational capstone of two years of work together.",peer:"Partners who give 'no softening' accountability conversations demonstrate that they take each other's learning seriously — the highest form of relational investment available in an advisory.",teacherConn:"Students who complete this audit arrive to your class aware of the gap between their knowledge and their habits. This metacognitive awareness makes them more responsive to your instruction and more honest in their self-reflection.",steps:[{t:"0–4",s:"List on board: retrieval practice, spaced practice, elaborative interrogation, interleaving, concrete examples. 'Rate how consistently you actually use each one. Not aspirationally. Really.'"},{t:"4–11",s:"Honest self-audit: 1–5 on actual, real-life consistency. The one you'd be embarrassed to show your advisor."},{t:"11–16",s:"Name the biggest gap: the strategy you know works, that you still don't use."},{t:"16–21",s:"<span class='conn-step'>Accountability conversation:</span> students share their gap. Partner asks: 'Why haven't you closed it? What would it cost you to change this before high school? What's your real plan?' Honest. Caring. No softening."},{t:"21–25",s:"Write a specific implementation plan. Partner signs it. Advisor keeps a copy."}],debrief:"Ask: 'Why do smart people consistently do things they know are less effective? What would actually change your behavior here?'",tip:"Help students understand the difference between kind and soft — kind is honest AND warm."}
+]},
+{num:3,domain:"Organization & Planning",sub:"High School System Design · Transition Planning",mp:"Long-range independence + HS readiness",out:"HS-ready systems + transition plan",conn:"Planning for people who depend on you • Being accountable to a community, not just yourself",gradeNote:"The final org cycle focuses entirely on HS transition — not just building systems, but building the mindset that no one will scaffold you anymore.",activities:[
+{title:"High School System Preview",hook:"In high school, no teacher will remind you of anything. Your systems need to survive that.",materials:["HS demands checklist","current system audit","upgrade plan"],conn:"Having peers honestly evaluate whether your system is actually HS-ready — not what you wish it was — is a form of genuine care.",peer:"The HS readiness panel creates a culture of honest peer assessment — students give and receive genuine verdicts rather than performative reassurance.",teacherConn:"Students who go through the HS System Preview arrive at 9th grade with a clearer sense of what organizational systems they still need to build. Knowing this is a growth area they're actively working on changes how you approach the first month.",steps:[{t:"0–5",s:"'In high school you'll manage 6–7 teachers simultaneously, 3–5 major projects at once, and deadlines announced once and never reminded. Is your current system built for that?'"},{t:"5–13",s:"Audit current system against HS demands: deadlines visible across classes? Weekly review habit? Can plan 4+ weeks ahead? System works without reminders?"},{t:"13–19",s:"Identify the 2 biggest gaps. Design specific, realistic upgrades."},{t:"19–23",s:"<span class='conn-step'>HS readiness panel:</span> groups of 3 review each other's plans and give one honest verdict: 'This system is ready / nearly ready / not ready — because ___.' Not to discourage — to give useful information before September."},{t:"23–25",s:"Commit to implementing one upgrade this week."}],debrief:"Ask: 'What would your organizational system look like if no teacher, parent, or advisor ever reminded you of anything again?'",tip:"Celebrate the students who are genuinely HS-ready — and be honest with those who aren't."},
+{title:"Transition Time Map",hook:"The 90 days between now and high school are completely mappable. Let's map them.",materials:["90-day calendar (April–July)","transition planning worksheet"],conn:"Planning for a major life transition is less frightening when done in community. The shared 'we're all going' shifts anxiety into something held collectively.",peer:"The shared uncertainty circle — where students hear each other's genuine fears about September without minimizing them — builds the kind of mutual understanding that makes for the best lifelong friendships.",teacherConn:"After the transition time map, you have a clear picture of what each student is anxious about in the transition. Use this information when writing recommendation letters or transition notes for the high school.",steps:[{t:"0–4",s:"'Everything between here and September 1st is visible. Let's make it seen.'"},{t:"4–11",s:"Students map: academic deadlines, last week of school, summer commitments, HS orientation, start of 9th grade. Mark 3 high-anxiety moments."},{t:"11–17",s:"Identify 3 habits to carry into HS, 2 to leave behind, 1 to build this summer."},{t:"17–22",s:"<span class='conn-step'>Transition share circle:</span> each student shares one thing genuinely excited about and one thing genuinely nervous about for September. No fixing, no minimizing. Then: 'One thing I'll carry from this advisory into my HS community.'"},{t:"22–25",s:"Transition map filed behind HS Transition Brief."}],debrief:"Ask: 'What would make the first two weeks of high school better for you — and is there anything in your control to get there?'",tip:"Push for real answers if students give performative ones."}
+]},
+{num:4,domain:"Focus & Attention",sub:"Focus Legacy · Protecting Focus in a New Environment",mp:"Independent focus without scaffolding",out:"Focus legacy + HS-ready attention habits",conn:"Committing focus habits to community memory • Leaving a focus culture behind",gradeNote:"The final focus cycle. Students reflect on two years of focus work and leave something behind for the advisory that continues without them.",activities:[
+{title:"Focus Legacy Plan",hook:"You've spent two years building your ability to focus. What are you going to do with it?",materials:["Focus Legacy Plan template","partner review card"],conn:"Writing what you've built and committing it to memory — in front of people who watched you build it — is both a reflection and a belonging act.",peer:"Partners who respond with 'what I've watched you build across two years' provide a form of witnessed growth that is one of the most powerful motivators for maintaining new habits in a new environment.",teacherConn:"The focus habits students document here are the exact habits that will make them effective in your most challenging class in 9th grade. Knowing what each student's 'best focus environment' looks like gives you concrete classroom design information.",steps:[{t:"0–4",s:"'You are not the same person who walked into 7th grade advisory. Some of what changed is your ability to focus. Today you document what you built and what you're taking with you.'"},{t:"4–15",s:"Focus Legacy Plan: best focus environment / most reliable strategy / hardest-managed distraction / peak focus time / one habit I will protect in HS regardless of what's around me."},{t:"15–21",s:"<span class='conn-step'>Legacy pair share:</span> partners read each other's plans. 'What I've watched you build in this area across two years is _____, and what I think you should protect most fiercely in HS is _____.' "},{t:"21–24",s:"Advisor: 'What this advisory built together — in terms of focus culture — is real. What do you want to leave behind?'"},{t:"24–25",s:"Advisory names one focus norm they want to pass to next year's group. Teacher notes it."}],debrief:"Ask: 'What's the one focus habit you are most proud of building? What would it have cost you not to build it?'",tip:"The 'leaving a norm behind' moment gives 8th graders a sense of legacy and continuity."},
+{title:"The HS Focus Simulation (Final)",hook:"Twenty-five minutes. No structure. No prompts. Let's see who you've become.",materials:["Real coursework","self-assessment rubric","advisor observation notes"],conn:"Being witnessed succeeding at something you once struggled with — by people who remember the struggle — is a form of recognition that creates lasting belonging.",peer:"Students who tell each other 'one thing I know about how you focus best' before the block demonstrate two years of relational knowledge — the deepest form of peer understanding available in middle school.",teacherConn:"The advisor's specific, prepared observation at the end of this session models exactly the kind of specific, growth-oriented feedback that transforms student-teacher relationships. Consider writing a similar observation for each student in your class.",steps:[{t:"0–3",s:"'First semester we did 20 minutes. Today: 25. No management. You know what to do.'"},{t:"3–5",s:"Students set intention. Partner tells each other: 'One thing I know about how you focus best is _____.' (30 seconds each way.)"},{t:"5–23",s:"<span class='conn-step'>Final shared deep work block:</span> 25 minutes. Advisory works in silence. Advisor also works. No circulating."},{t:"23–25",s:"Advisor delivers a brief, genuine, specific observation to the group: 'Here's what I've watched this advisory build in terms of focus over two years.' Students self-assess and share."}],debrief:"Ask: 'Compare this moment to your first week of 7th grade advisory. What's different? What does that tell you about who you're becoming?'",tip:"Write the advisor observation in advance. It should be specific, true, and honoring."}
+]},
+{num:5,domain:"Flexible Thinking",sub:"Two-Year Resilience Arc · Entering New Environments",mp:"Adaptability in new, unknown environments",out:"Resilience portfolio + HS transition flexibility",conn:"Recognizing peer resilience across two years • Preparing together for the unknown",gradeNote:"The final flexible thinking cycle is explicitly about transition. Students who can navigate unknown environments — and who have people to call when they get stuck — will have a significant advantage in 9th grade.",activities:[
+{title:"The Two-Year Pivot Portfolio",hook:"You've been resilient this year. And last year. You just didn't stop to notice.",materials:["Pivot Portfolio worksheet","7th grade advisory memories"],conn:"Having peers who have watched you across two years name your resilience signature — with specific examples — is one of the deepest forms of being known available to an 8th grader.",peer:"The two-year witness observation requires students to hold memories of each other across years — a relational accomplishment that demonstrates the depth of connection advisory can build.",teacherConn:"Students who can articulate their resilience signature can apply it intentionally in your class when difficulty arises. Knowing a student's pattern helps you intervene at exactly the right moment with exactly the right kind of support.",steps:[{t:"0–4",s:"'You've watched each other fail and recover, struggle and adapt, fall apart and figure it out. Today that observation counts.'"},{t:"4–13",s:"Students document 3–4 pivot moments across both years: situation → what failed → what they did → what happened. At least one from 7th grade."},{t:"13–18",s:"Extract the two-year resilience signature: 'Across two years, when things go wrong, I always ___. What helps me is _____. What I've gotten better at is _____.'"},{t:"18–23",s:"<span class='conn-step'>Two-year witness observation:</span> partner names: 'The resilience I've watched you build across two years is _____, and here's one specific moment I remember: _____.' "},{t:"23–25",s:"Students write: 'My resilience signature going into high school is _____.'" }],debrief:"Ask: 'When you walk into a new environment and things don't go as planned — what are you now capable of that you weren't in 7th grade?'",tip:"The two-year witness observation requires safety and time. Widen to 'this year' if the group is less cohesive."},
+{title:"Navigating the Unknown",hook:"High school is unknown territory. Flexible thinkers know what to do when they don't know what to do.",materials:["Unknown navigation worksheet","HS transition brief"],conn:"Processing the anxiety of a major transition together — naming fears honestly, in community — removes the isolation of 'am I the only one who's scared?'",peer:"The shared uncertainty circle creates a collective 'we're all going into the unknown together' that reduces transition anxiety more effectively than any individual reassurance.",teacherConn:"After this session, students have a concrete first-move framework for navigating unfamiliar situations. Reference it in your class whenever you introduce a genuinely new and ambiguous task: 'What do you know for sure? What do you need to find out?'",steps:[{t:"0–4",s:"'Flexible thinking matters most when you're in a new environment where you don't know the rules yet. September is exactly that moment.'"},{t:"4–10",s:"Students list everything they don't know about high school — honestly, specifically. Teacher normalizes: no one knows."},{t:"10–16",s:"Flexible thinking framework for uncertainty: What do I know for sure? What do I need to find out? Who can I ask? What's my first move?"},{t:"16–21",s:"<span class='conn-step'>Shared uncertainty circle:</span> each person names one genuine thing they're nervous about for September. No minimizing. Then: 'What we've built here that will help is _____.' "},{t:"21–25",s:"Write one concrete action to reduce uncertainty before September. And one person they'll call when September gets hard."}],debrief:"Ask: 'What's different about walking into the unknown with skills, self-knowledge, and people who know you vs. walking in alone?'",tip:"This is one of the most emotionally resonant activities in the two-year arc. Give it real time."}
+]},
+{num:6,domain:"Relationships & Belonging",sub:"Legacy · Leaving Well · Entering New Communities with Intention",mp:"Communication as leadership + legacy building",out:"Community legacy + intentional entry into HS",conn:"Leaving a community well • Entering a new one with intention and skill",gradeNote:"Leaving well is a learnable skill — and most people never learn it. 8th grade is the perfect moment.",activities:[
+{title:"Advisory Legacy",hook:"You built something here. Before you leave, notice what it is.",materials:["Legacy reflection cards","letter paper","appreciation cards"],conn:"Being told specifically what you contributed to a community — by people who were there — is one of the most meaningful experiences a human can have.",peer:"The letters to future 8th graders create a chain of community wisdom — students who read real letters from predecessors trust the advisory process more from day one.",teacherConn:"The legacy norms students define for future advisory groups are the clearest articulation you'll ever get of what students actually valued. Use them to refine your advisory practice for next year.",steps:[{t:"0–4",s:"'This advisory is different because you were in it. That's not a platitude. Today we get specific about what you actually built together.'"},{t:"4–11",s:"Students write: 3 specific contributions to this advisory. 1 thing they wish they'd contributed more. 1 thing they will do before the year ends."},{t:"11–17",s:"Group names 3 advisory norms or moments to carry forward. Vote. Name specifically."},{t:"17–23",s:"<span class='conn-step'>Letters to future 8th graders:</span> write a real letter — what you would tell the incoming class about advisory, about belonging, about their brain, about what matters. Not generic — something true from your experience."},{t:"23–25",s:"1–2 letters read aloud. Collect for a legacy wall or seal for next year's advisory."}],debrief:"Ask: 'What do you want to still be true about this advisory 5 years from now?'",tip:"The letters to future 8th graders are worth returning the following year — a real chain of community wisdom."},
+{title:"Entering a New Room",hook:"In September, you walk into rooms where nobody knows you yet. That's a rare and powerful opportunity.",materials:["Introduction practice cards","partner feedback form"],conn:"Learning to enter a new community with intention — showing up as who you actually are — is a culminating relational skill for two years of advisory.",peer:"Students who give each other feedback on their introduction ('what made me want to keep talking') develop the ability to assess relational presence — one of the most valuable skills for any new environment.",teacherConn:"Students who practice intentional introductions are better at introducing themselves to you — as a new teacher. The first two weeks of class go faster when students know how to begin a genuine relationship with an adult.",steps:[{t:"0–4",s:"'Most people waste the first two weeks of a new community. Today you learn a third way.'"},{t:"4–11",s:"Teach the intentional introduction: 3 sentences — what you care about, what you're working on, one genuine question for the other person."},{t:"11–18",s:"<span class='conn-step'>Introduction practice gallery:</span> students rotate through 4 partners (90 seconds each). After each: 'What felt real? What felt rehearsed? What made me want to keep talking?'"},{t:"18–23",s:"Students write the final version — the one they'll actually use on the first day of 9th grade."},{t:"23–25",s:"Advisor closes: 'You leave here knowing yourself. Knowing how to ask for what you need. Knowing how to show up for other people. Use all of it from day one.'"}],debrief:"Ask: 'What would it feel like to walk into the first day of high school knowing who you are, how you learn, and how to connect with people?'",tip:"This is the second-to-last advisory session. Let it land. Don't rush the close."}
+]},
+{num:7,domain:"Goal Setting & Growth",sub:"Two-Year Goal Reckoning · Brain User's Manual · Final Celebration",mp:"Full data-based self-assessment, 2-year arc",out:"Full academic ownership + HS readiness + legacy",conn:"Being fully witnessed in two years of growth • Closing with intention and gratitude",gradeNote:"This is the final advisory session. It should feel worthy of everything that preceded it — not a wrap-up, but an arrival.",activities:[
+{title:"Two-Year Goal Reckoning",hook:"You've set goals for two years. Today we look at the whole arc.",materials:["7th grade goal card S1","8th grade goal card S1","reckoning worksheet"],conn:"Being seen in honest progress — the messy, real version — by people who were witnesses to the journey is one of the most moving belonging experiences available to an adolescent.",peer:"The 'what I watched you learn about yourself' response gives each student an outside perspective on their own growth arc — something only long-term advisory relationships can provide.",teacherConn:"Students who complete the two-year goal reckoning have developed the most sophisticated form of academic self-assessment available. They are prepared to engage seriously with the reflection processes you'll use in 9th grade.",steps:[{t:"0–3",s:"Advisor distributes both goal cards — 7th grade S1 and 8th grade S1. 'Two years of goals. Two years of trying. Today we look at the whole arc.'"},{t:"3–11",s:"Students score both goals. Write: what they learned about themselves as goal-setters. What changed about how they set goals. What they'd tell their 7th grade self."},{t:"11–17",s:"<span class='conn-step'>Goal arc share:</span> each person shares one genuine thing they learned about themselves as a goal-setter across two years. One person responds: 'What I watched you learn about yourself is _____.' "},{t:"17–23",s:"Advisor: 'The goal was never the point. Who you became in the process of pursuing it — that's the point.'"},{t:"23–25",s:"Students write one goal for their first semester of high school. They take it with them."}],debrief:"Ask: 'What do you know now about how you pursue goals — the real you, not the ideal you — that you didn't know in 7th grade?'",tip:"Let this session breathe. Don't fill every silence."},
+{title:"Brain User's Manual + Final Celebration",hook:"You leave today knowing yourself. That's not nothing. That's everything.",materials:["Brain User's Manual template","HS Transition Brief","appreciation cards (already written)"],conn:"The final activity combines the intellectual (Brain User's Manual) and the relational (appreciation, witnessing, closing) into one session that honors both strands of the advisory program.",peer:"Pre-written appreciation cards received in this session become reference documents students carry into high school — pulled out in moments of doubt to remind themselves of what people who genuinely knew them saw.",teacherConn:"The Brain User's Manual is the most comprehensive self-advocacy document a student will carry into 9th grade. Consider building a formal handoff mechanism where outgoing 8th graders share this document with their incoming HS advisor.",steps:[{t:"0–3",s:"Advisor opens: 'Today is the last advisory session. Two things: you finish your Brain User's Manual, and we close the way we should close — by naming what we built together.'"},{t:"3–16",s:"Complete the full Brain User's Manual: strengths with evidence / challenges with strategies / how I learn best / best focus environment / what I need from teachers and peers / my goal for 9th grade."},{t:"16–22",s:"<span class='conn-step'>Appreciation and witness circle:</span> pre-written appreciation cards distributed. Students read silently. 2–3 volunteers share one thing from a card that surprised or moved them."},{t:"22–24",s:"Advisor delivers a final, genuine, specific address — naming what they built together. Prepared in advance. Real."},{t:"24–25",s:"Students leave with: Brain User's Manual, HS Transition Brief, appreciation cards, and two years of knowing themselves."}],debrief:"Ask — as a send-off: 'You leave here knowing yourself. Knowing how to learn. Knowing how to belong. Use it from day one.'",tip:"Write your advisor address in advance. This is the last thing they'll hear from you in this context. Make it worthy of two years."}
+]}
+]
+}
+};
+
+/* ===================================================================
+   RENDER INTROS
+=================================================================== */
+function renderIntros() {
+  const pairs = {g7s1:'g7-s1',g7s2:'g7-s2',g8s1:'g8-s1',g8s2:'g8-s2'};
+  for (const [k,id] of Object.entries(pairs)) {
+    const el = document.getElementById(`intro-${id}`);
+    if (!el) continue;
+    const info = INTROS[k];
+    el.innerHTML = `<div class="intro-content"><div class="grade-label">${info.gradeLabel}</div><h1>${info.title}</h1><p>${info.desc}</p></div>
+    <div class="intro-stats">
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Cycles</div></div>
+      <div class="stat"><div class="stat-num">14</div><div class="stat-label">Activities</div></div>
+      <div class="stat"><div class="stat-num">25</div><div class="stat-label">Min Each</div></div>
+    </div>`;
+  }
+}
+
+/* ===================================================================
+   RENDER GRIDS
+=================================================================== */
+function renderGrids() {
+  for (const g of ['g7','g8']) {
+    for (const s of ['s1','s2']) {
+      const grid = document.getElementById(`grid-${g}-${s}`);
+      if (!grid) continue;
+      grid.innerHTML = DATA[g][s].map((c,ci) => {
+        const habits = (HABITS_MAP[c.domain]||[]).slice(0,2).join(' · ');
+        return `<div class="cycle-card" data-grade="${g.replace('g','')}" onclick="openModal('${g}','${s}',${ci})">
+          <div class="cycle-header">
+            <div class="cycle-num">${c.num}</div>
+            <div class="cycle-meta">
+              <div class="cycle-domain">${c.domain}</div>
+              <div class="cycle-sub">${c.sub}</div>
+            </div>
+          </div>
+          <div class="cycle-footer">
+            <span class="tag tag-mp">MindPrint: ${c.mp}</span>
+            <span class="tag tag-conn">🔗 ${c.conn.split('•')[0].trim()}</span>
+            ${habits ? `<span class="tag tag-habit">🧠 ${habits.split('·')[0].trim()}</span>` : ''}
+          </div>
+          <div class="cycle-cta">
+            <span>View Activities</span>
+            <span class="cta-arrow">→</span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+}
+
+/* ===================================================================
+   MODAL
+=================================================================== */
+function openModal(g, s, ci) {
+  const c = DATA[g][s][ci];
+  const grade = g.replace('g','');
+  const gradeClass = g;
+  const habits = HABITS_MAP[c.domain] || [];
+  const teacherBenefit = TEACHER_BENEFIT_MAP[c.domain] || '';
+
+  document.getElementById('modal-hero').className = `modal-hero ${gradeClass}`;
+  document.getElementById('modal-cycle-num').textContent = `Cycle ${c.num} · ${g.toUpperCase()} ${s.toUpperCase().replace('S','Semester ')}`;
+  document.getElementById('modal-domain').textContent = c.domain;
+  document.getElementById('modal-sub').textContent = c.sub;
+  document.getElementById('modal-tags').innerHTML =
+    `<span class="modal-tag">MindPrint: ${c.mp}</span><span class="modal-tag">↗ ${c.out}</span>`;
+
+  const gn = document.getElementById('modal-grade-note');
+  gn.className = `modal-grade-note ${gradeClass}`;
+  gn.innerHTML = `<span class="modal-gn-label">Grade ${grade} Note</span><span>${c.gradeNote}</span>`;
+
+  document.getElementById('modal-habit-strip').innerHTML = `
+    <div class="habit-strip-icon">🧠</div>
+    <div class="habit-strip-content">
+      <div class="habit-strip-label">7 Habits of Mind Alignment</div>
+      <div class="habit-list">${habits.map(h=>`<span class="habit-pill">${h}</span>`).join('')}</div>
+    </div>`;
+
+  document.getElementById('modal-teacher-strip').innerHTML = `
+    <div class="teacher-strip-icon">🎓</div>
+    <div class="teacher-strip-content">
+      <div class="teacher-strip-label">Teacher Buy-In: Why This Matters for Your Classroom</div>
+      <div class="teacher-strip-text">${teacherBenefit}</div>
+    </div>`;
+
+  const tabs = document.getElementById('modal-activity-tabs');
+  const contents = document.getElementById('modal-activity-contents');
+  tabs.innerHTML = c.activities.map((a,i) =>
+    `<button class="activity-tab ${i===0?'active':''}" onclick="switchActivity(${i})">${i===0?'Activity 1':'Activity 2'}: ${a.title}</button>`
+  ).join('');
+  contents.innerHTML = c.activities.map((a,ai) => `
+    <div class="activity-content ${ai===0?'active':''}" id="act-content-${ai}">
+      <div class="act-title-row">
+        <div class="act-num">${ai+1}</div>
+        <div class="act-title">${a.title}</div>
+        <div class="act-time">⏱ 25 min</div>
+      </div>
+      <div class="act-hook">"${a.hook}"</div>
+
+      <div class="section-label">Materials</div>
+      <div class="materials-row">${a.materials.map(m=>`<span class="mat-chip">${m}</span>`).join('')}</div>
+
+      <div class="conn-callout">
+        <div>
+          <div class="conn-callout-label">🔗 Connection Skill</div>
+          ${a.conn}
+        </div>
+      </div>
+
+      <div class="ptc-box">
+        <div class="ptc-card ptc-peer">
+          <div class="ptc-label">👥 Peer Connectivity</div>
+          ${a.peer}
+        </div>
+        <div class="ptc-card ptc-teacher">
+          <div class="ptc-label">🎓 Teacher Connection Tip</div>
+          ${a.teacherConn}
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:22px">Step-by-Step Facilitation</div>
+      <ul class="steps-list">
+        ${a.steps.map(step=>`<li><span class="step-time">${step.t}m</span><span>${step.s}</span></li>`).join('')}
+      </ul>
+
+      <div class="debrief-box">
+        <div class="debrief-box-label">Closing Debrief</div>
+        ${a.debrief}
+      </div>
+
+      ${a.tip ? `<div class="tip-box">
+        <div>
+          <div class="tip-box-label">💡 Teacher Tip</div>
+          ${a.tip}
+        </div>
+      </div>` : ''}
+    </div>`).join('');
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function switchActivity(idx) {
+  document.querySelectorAll('.activity-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.activity-content').forEach((c,i) => c.classList.toggle('active', i===idx));
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ===================================================================
+   NAV STATE
+=================================================================== */
+let curGrade = 'g7', curSem = 's1';
+
+function switchView(g, e) {
+  curGrade = g;
+  updatePanel();
+  document.querySelectorAll('.nav-tab.g7,.nav-tab.g8').forEach(t=>t.classList.remove('active'));
+  e.target.classList.add('active');
+}
+
+function switchSem(s, e) {
+  curSem = s;
+  updatePanel();
+  document.querySelectorAll('.nav-tab.sem').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`sem-${s}`).classList.add('active');
+}
+
+function updatePanel() {
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`panel-${curGrade}-${curSem}`).classList.add('active');
+}
+
+renderIntros();
+renderGrids();
+</script>
+</body>
+</html>
